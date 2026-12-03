@@ -1,0 +1,137 @@
+"""Build the static site: python _src/build.py. To publish an Amazon edition, append
+{"lang":"en","format":"paperback","url":"https://www.amazon.com/dp/<ASIN>"}
+to editions.json using the verified product URL. QR generation requires reportlab.
+"""
+import json
+import re
+from html import escape
+from pathlib import Path
+from urllib.parse import urlsplit
+
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parent
+ORIGIN = "https://www.uflowskills.com"
+LANGS = {"en":"English", "es":"Español", "lv":"Latviešu", "de":"Deutsch", "fr":"Français"}
+COPY = json.loads((SRC / "copy.json").read_text(encoding="utf-8"))
+EXCERPTS = json.loads((SRC / "excerpts.json").read_text(encoding="utf-8"))
+FORM_KEY = (SRC / "contact-key.txt").read_text().strip()
+READ_TEXT = dict(en="Read the text", es="Leer el texto", lv="Lasīt tekstu", de="Text lesen", fr="Lire le texte")
+ENLARGE = dict(en="Enlarge page", es="Ampliar página", lv="Palielināt lappusi", de="Seite vergrößern", fr="Agrandir la page")
+EDITION_HOSTS = {"www.amazon."+suffix for suffix in ("com","co.uk","de","fr","es","it","nl","pl","se","com.be","ca","com.au","co.jp","in","com.br","com.mx","ie")}
+ICON = '<span class="arrow" aria-hidden="true">↗</span>'
+
+def route(lang, book=False):
+    return "/" + ("" if lang == "en" else lang + "/") + ("tapo/" if book else "")
+
+def write(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content.strip()+"\n", encoding="utf-8")
+
+def editions_with_qr(entries):
+    seen = set()
+    for entry in entries:
+        lang, fmt, url = (entry[key] for key in ("lang", "format", "url"))
+        parts = urlsplit(url)
+        if (lang not in LANGS or fmt not in ("paperback","kindle") or parts.scheme != "https"
+                or parts.netloc not in EDITION_HOSTS or parts.query or parts.fragment
+                or not re.fullmatch(r"/dp/[A-Z0-9]{10}/?", parts.path)):
+            raise ValueError(f"Expected a canonical Amazon product URL and supported edition: {entry}")
+        if (lang,fmt) in seen:
+            raise ValueError(f"Duplicate edition: {lang} {fmt}")
+        seen.add((lang,fmt))
+        from reportlab.graphics.barcode import qrencoder
+        qr = qrencoder.QRCode(None, qrencoder.QRErrorCorrectLevel.M)
+        qr.addData(url)
+        qr.make()
+        size = qr.getModuleCount()+8
+        pixels = " ".join(f"M{x+4} {y+4}h1v1h-1z" for y,row in enumerate(qr.modules) for x,dark in enumerate(row) if dark)
+        entry["qr"] = f"/art/amazon-{lang}-{fmt}.svg"
+        write(ROOT / entry["qr"].lstrip("/"), f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" shape-rendering="crispEdges"><rect width="{size}" height="{size}" fill="white"/><path d="{pixels}"/></svg>')
+    return entries
+
+def brand(home):
+    return f'<a class="brand" href="{home}" aria-label="UFlow Skills"><img src="/favicon.svg" alt="" width="39" height="39"><span>UFlow <b>Skills</b></span></a>'
+
+def header(l, t, book):
+    home = route(l)
+    choices = "".join(f'<a href="{route(code,book)}" lang="{code}" hreflang="{code}" data-language="{code}"'+(' aria-current="true"' if code==l else '')+f'>{name}</a>' for code,name in LANGS.items())
+    return f'''<a class="skip" href="#main">{t['skip']}</a><header><div class="wrap mast">{brand(home)}
+<nav aria-label="{t['home']}"><a href="{route(l,True)}" {'aria-current="page"' if book else ''}>Tapo</a><a href="{home}#topics">{t['navBooks']}</a><a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
+<details class="languages"><summary aria-label="{t['language']} · {LANGS[l]}"><span aria-hidden="true">◎</span> {l.upper()} <span aria-hidden="true">⌄</span></summary><div>{choices}</div></details></div></header>'''
+
+def contact(l,t):
+    optvals = ("Jautājums","Grāmatas tēmas ideja","Sadarbības piedāvājums","Cits")
+    opts = "".join(f'<option value="{v}">{t[k]}</option>' for v,k in zip(optvals,("f_topic_q","f_topic_idea","f_topic_partner","f_topic_other")))
+    return f'''<section id="contact" class="contact"><div class="wrap split"><div><h2>{t['contactTitle']}</h2><p>{t['contactBody']}</p></div>
+<form action="https://api.web3forms.com/submit" method="post" id="contact-form" data-sending="{t['f_sending']}" data-success="{t['f_success']}" data-error="{t['f_error']}">
+<input type="hidden" name="access_key" value="{escape(FORM_KEY)}"><input type="hidden" name="from_name" value="UFlow Skills"><input type="hidden" name="subject" value="UFlow Skills"><input type="hidden" name="valoda" value="{l.upper()}">
+<input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" autocomplete="off">
+<div class="field-pair"><label>{t['f_name']}<input name="name" autocomplete="name" required maxlength="100"></label><label>{t['f_email']}<input type="email" name="email" autocomplete="email" required maxlength="150"></label></div>
+<label>{t['f_topic']}<select name="tema">{opts}</select></label><label>{t['f_message']}<textarea name="message" rows="4" required maxlength="3000" placeholder="{t['f_message_ph']}"></textarea></label>
+<p class="fine">{t['f_privacy']}</p><button class="button">{t['f_send']} {ICON}</button><p class="form-status" role="status" aria-live="polite"></p></form></div></section>'''
+
+def homepage(l,t):
+    tapo=route(l,True)
+    cards="".join(f'<article><h3>{t["topic"+str(n)]}</h3><p>{t["topic"+str(n)+"Body"]}</p></article>' for n in range(1,5))
+    return f'''<section id="top" class="homehero"><div class="wrap intro">
+<div class="intro-copy"><p class="eyebrow"><span class="rule"></span>UFlow Press</p><h1>{t['homeTitle']}</h1><p class="lead">{t['homeLead']}</p><a class="button" href="{tapo}">{t['meet']} {ICON}</a></div>
+<figure class="garden"><img src="/art/tapo-garden.webp" alt="{t['gardenAlt']}" width="1280" height="1096" fetchpriority="high"><figcaption><span>{t['series']}</span><span>Linette Florin</span></figcaption></figure></div></section>
+<section id="tapo" class="feature"><div class="wrap feature-inner"><a class="thumb" href="{tapo}" aria-label="{t['bookTitle']}"><img src="/art/cover-{l}.webp" width="660" height="825" loading="lazy" alt=""></a>
+<div><p class="eyebrow">{t['series']} · {t['bookOne']}</p><h2>{t['bookTitle']}</h2><p>{t['heroLine']}</p><a class="textlink" href="{tapo}#sample">{t['sample']} {ICON}</a></div></div></section>
+<section id="topics" class="wrap catalog"><h2>{t['topics']}</h2><div class="subjects">{cards}</div></section>
+<section class="info"><div class="wrap infogrid"><article id="about"><h2>{t['aboutTitle']}</h2><p>{t['aboutBody']}</p></article><article id="formats"><h2>{t['formats']}</h2><p>{t['formatsBody']}</p></article></div></section>{contact(l,t)}'''
+
+def bookpage(l,t,editions):
+    cards=[]
+    for n,key in [(2,"firstPageAlt"),(3,"secondPageAlt")]:
+        img=f"/art/page-{n}-{l}.webp"
+        cards.append(f'''<article class="sample-page"><a class="page-image" href="{img}" data-preview="{n}" aria-label="{ENLARGE[l]} {n}"><img width="920" height="1150" src="{img}" loading="lazy" alt="{t[key]}"><span aria-hidden="true">⤢</span></a>
+<div class="page-label">{t['page']} {n}</div><details class="transcript"><summary>{READ_TEXT[l]}</summary><p>{escape(EXCERPTS[l][n-2])}</p></details></article>''')
+    sales="".join(f'''<div class="edition"><div><b>{LANGS[e['lang']]} · {t[e['format']]}</b><a class="textlink" href="{e['url']}">{t['purchase']} {ICON}</a></div><a href="{e['qr']}" download="Tapo-{e['lang']}-{e['format']}-QR.svg"><img src="{e['qr']}" width="112" height="112" alt="{t['qr']} · {LANGS[e['lang']]} · {t[e['format']]}"></a></div>''' for e in editions)
+    if not sales:
+        sales=f'<p>{t["pending"]}</p>'
+    return f'''<section class="bookhero"><div class="wrap bookgrid">
+<div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
+<div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
+<p class="author">{t['by']} <strong>Linette Florin</strong></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div></section>
+<section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
+<section class="info"><div class="wrap infogrid"><article id="editions"><h2>{t['buyTitle']}</h2>{sales}</article><article><h2>{t['bookTwo']}</h2><p>{t['nextBody']}</p></article></div></section>
+<dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
+
+def html(l,book,editions):
+    t = {k:escape(v,quote=True) for k,v in COPY[l].items()}
+    href = route(l,book)
+    title = (t['series']+' | ' if book else '')+'UFlow Skills'+('' if book else ' · '+t['homeTitle'])
+    desc = t['heroLine'] if book else t['homeLead']
+    image = '/art/cover-'+l+'.webp' if book else '/art/tapo-garden.webp'
+    publisher = {"@type":"Organization","@id":ORIGIN+"/#organization","name":"UFlow Skills","alternateName":"UFlow Press","url":ORIGIN+"/","logo":ORIGIN+"/logo-512.png"}
+    website = {"@type":"WebSite","@id":ORIGIN+"/#website","url":ORIGIN+"/","name":"UFlow Skills","inLanguage":list(LANGS),"publisher":{"@id":publisher["@id"]}}
+    graph = [publisher, website]
+    if book:
+        graph.append({"@type":"Book","name":COPY[l]["bookTitle"],"inLanguage":l,"url":ORIGIN+href,"image":ORIGIN+image,"author":{"@type":"Person","name":"Linette Florin"},"isPartOf":{"@type":"BookSeries","name":COPY[l]["series"]},"publisher":{"@id":publisher["@id"]}})
+    structured = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace("<","\\u003c")
+    alternate = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{route(code,book)}">' for code in LANGS)
+    return f'''<!doctype html>
+<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{desc}"><meta name="theme-color" content="#192f43">
+<link rel="canonical" href="{ORIGIN}{href}">{alternate}
+<link rel="alternate" hreflang="x-default" href="{ORIGIN}{route('en',book)}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="UFlow Skills"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{href}"><meta property="og:image" content="{ORIGIN}{image}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{structured}</script>
+<link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
+</head><body>{header(l,t,book)}<main id="main">{bookpage(l,t,editions) if book else homepage(l,t)}</main>
+<footer><div class="wrap">{brand(route(l))}<span>© 2026 UFlow Skills · UFlow Press</span><a href="{route(l)}#contact">{t['navContact']}</a></div></footer></body></html>'''
+
+def main():
+    editions = editions_with_qr(json.loads((SRC / "editions.json").read_text(encoding="utf-8")))
+    links = []
+    for l in LANGS:
+        for book in (False, True):
+            path = route(l, book)
+            write(ROOT / path.strip("/") / "index.html", html(l, book, editions))
+            links.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")
+    write(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(links)+'\n</urlset>')
+
+if __name__ == "__main__":
+    main()
