@@ -81,6 +81,22 @@ def homepage(l,t):
 <section id="topics" class="wrap catalog"><h2>{t['topics']}</h2><div class="subjects">{cards}</div></section>
 <section class="info"><div class="wrap infogrid"><article id="about"><h2>{t['aboutTitle']}</h2><p>{t['aboutBody']}</p></article><article id="formats"><h2>{t['formats']}</h2><p>{t['formatsBody']}</p></article></div></section>{contact(l,t)}'''
 
+def trailers(t):
+    videos = []
+    for number, label in enumerate(("trailerOne", "trailerTwo"), start=1):
+        basename = f"/art/tapo-trailer-{number}"
+        width, height = (720, 1280) if number == 1 else (1280, 720)
+        videos.append(f'''<figure class="trailer trailer-{number}">
+<figcaption id="trailer-label-{number}">{t[label]}</figcaption>
+<video controls playsinline preload="none" width="{width}" height="{height}" poster="{basename}.webp" aria-labelledby="trailer-label-{number}">
+<source src="{basename}.mp4" type="video/mp4">
+</video>
+<a class="trailer-file" href="{basename}.mp4" aria-describedby="trailer-label-{number}">{t['openTrailer']} {ICON}</a>
+</figure>''')
+    return f'''<section id="trailers" class="trailer-section"><div class="wrap preview">
+<div class="section-title"><h2>{t['trailers']}</h2><p>{t['trailerLang']}</p></div>
+<div class="trailer-grid">{''.join(videos)}</div></div></section>'''
+
 def bookpage(l,t,editions):
     cards=[]
     for n,key in [(2,"firstPageAlt"),(3,"secondPageAlt")]:
@@ -93,7 +109,8 @@ def bookpage(l,t,editions):
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
-<p class="author">{t['by']} <strong>Linette Florin</strong></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div></section>
+<p class="author">{t['by']} <strong>Linette Florin</strong></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['trailers']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div></section>
+{trailers(t)}
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
 <section class="info"><div class="wrap infogrid"><article id="editions"><h2>{t['buyTitle']}</h2>{sales}</article><article><h2>{t['bookTwo']}</h2><p>{t['nextBody']}</p></article></div></section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
