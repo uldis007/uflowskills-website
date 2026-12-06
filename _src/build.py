@@ -98,6 +98,7 @@ def trailers(t):
 <div class="trailer-grid">{''.join(videos)}</div></div></section>'''
 
 def bookpage(l,t,editions):
+    cover_language = "de" if l == "de" else "en"
     cards=[]
     for n,key in [(2,"firstPageAlt"),(3,"secondPageAlt")]:
         img=f"/art/page-{n}-{l}.webp"
@@ -116,7 +117,7 @@ def bookpage(l,t,editions):
 <article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
 <article id="author"><h2>{t['authorTitle']}</h2><p>{t['authorBio']}</p></article>
 </section>
-<section class="info"><div class="wrap infogrid"><article id="editions"><h2>{t['buyTitle']}</h2>{sales}</article><article><h2>{t['bookTwo']}</h2><p>{t['nextBody']}</p></article></div></section>
+<section class="info"><div class="wrap infogrid"><article id="editions"><h2>{t['buyTitle']}</h2>{sales}</article><article id="next-book"><h2>{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"><figcaption lang="{cover_language}">{LANGS[cover_language]}</figcaption></figure><p>{t['nextBody']}</p></div></article></div></section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
 
 def html(l,book,editions):
