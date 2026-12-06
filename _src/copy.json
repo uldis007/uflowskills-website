@@ -27,7 +27,7 @@
     "bookTitle": "Tapo and the Mystery of the Missing Blue Things",
     "heroLine": "Giraffe’s ribbon, Mouse’s button and Zebra’s flower have all vanished. With the Garden Ball just hours away, Tapo opens his notebook. What do the missing things have in common?",
     "by": "By",
-    "age": "Ages 5–8",
+    "age": "Ages 4–7",
     "bookOne": "Book one",
     "sample": "Read a sample",
     "bookTwo": "Tapo and the Mystery of the Missing Pink",
@@ -66,7 +66,11 @@
     "trailerLang": "Two English-language versions",
     "trailerOne": "Trailer 1 · Earlier cut with captions",
     "trailerTwo": "Trailer 2 · Alternate edit",
-    "openTrailer": "Open video (MP4)"
+    "openTrailer": "Open video (MP4)",
+    "audienceTitle": "A mystery to solve together",
+    "audienceBody": "Read it aloud together or let children who are starting to read try it on their own. They can look for clues and guess what happens next. A page from Tapo’s notebook shares facts about the real bird behind the story.",
+    "authorTitle": "About the author",
+    "authorBio": "Linette Florin is a mother of four who loves music, the sea, the forest and reading together with her children. She writes stories that make kids fall in love with books."
   },
   "es": {
     "language": "Idioma",
@@ -96,10 +100,10 @@
     "bookTitle": "Tapo y el misterio de las cosas azules",
     "heroLine": "Han desaparecido la cinta de la jirafa, el botón de la ratoncita y la flor de la cebra. Faltan pocas horas para el Baile del Jardín y Tapo abre su libreta. ¿Qué tienen en común los objetos perdidos?",
     "by": "De",
-    "age": "De 5 a 8 años",
+    "age": "De 4 a 7 años",
     "bookOne": "Primer libro",
     "sample": "Leer una muestra",
-    "bookTwo": "Tapo y el misterio del rosa desaparecido",
+    "bookTwo": "Tapo y el misterio del rosa perdido",
     "nextBody": "En el segundo libro, un nuevo misterio lleva a Tapo hasta un flamenco. El libro está en preparación.",
     "buyTitle": "Ediciones en Amazon",
     "pending": "Amazon KDP está revisando las ediciones en inglés y alemán, tanto en tapa blanda como para Kindle. Las ediciones en español y francés están en preparación. Los enlaces a Amazon se añadirán cuando estén disponibles.",
@@ -135,7 +139,11 @@
     "trailerLang": "Dos versiones en inglés",
     "trailerOne": "Tráiler 1 · Versión anterior con subtítulos",
     "trailerTwo": "Tráiler 2 · Montaje alternativo",
-    "openTrailer": "Abrir vídeo (MP4)"
+    "openTrailer": "Abrir vídeo (MP4)",
+    "audienceTitle": "Un misterio para resolver juntos",
+    "audienceBody": "Ideal para leer en voz alta en familia o para los niños que empiezan a leer solos. Pueden buscar pistas y adivinar qué pasará después. Una página de la libreta de Tapo cuenta curiosidades sobre el pájaro real que inspiró la historia.",
+    "authorTitle": "Sobre la autora",
+    "authorBio": "Linette Florin es madre de cuatro hijos y le encantan la música, el mar, el bosque y leer con sus hijos. Escribe historias que hacen que los niños se enamoren de los libros."
   },
   "lv": {
     "language": "Valoda",
@@ -165,7 +173,7 @@
     "bookTitle": "Tapo un zilo lietu noslēpums",
     "heroLine": "Žirafei pazudusi lente, Pelītei – poga, bet Zebrai – puķe. Līdz Dārza ballei atlikušas vien dažas stundas. Tapo atver piezīmju grāmatiņu. Kas kopīgs visām pazudušajām lietām?",
     "by": "Autore",
-    "age": "5–8 gadi",
+    "age": "4–7 gadi",
     "bookOne": "Pirmā grāmata",
     "sample": "Ieskaties grāmatā",
     "bookTwo": "Tapo un pazudušās rozā krāsas noslēpums",
@@ -204,7 +212,11 @@
     "trailerLang": "Divas versijas angļu valodā",
     "trailerOne": "1. tīzeris · Agrāka versija ar subtitriem",
     "trailerTwo": "2. tīzeris · Alternatīva montāža",
-    "openTrailer": "Atvērt video (MP4)"
+    "openTrailer": "Atvērt video (MP4)",
+    "audienceTitle": "Noslēpums, ko atšķetināt kopā",
+    "audienceBody": "Grāmatu var lasīt skaļi kopā vai patstāvīgi, kad bērns sāk lasīt pats. Aicini bērnu meklēt pavedienus un minēt, kas notiks tālāk. Tapo piezīmju grāmatiņas lappusē var uzzināt par īsto putnu, kas iedvesmoja stāstu.",
+    "authorTitle": "Par autori",
+    "authorBio": "Linette Florin ir četru bērnu mamma. Viņai patīk mūzika, jūra, mežs un kopīga lasīšana ar bērniem. Viņa raksta stāstus, kas palīdz bērniem iemīlēt grāmatas."
   },
   "de": {
     "language": "Sprache",
@@ -234,10 +246,10 @@
     "bookTitle": "Tapo und das Geheimnis der verschwundenen blauen Dinge",
     "heroLine": "Das Band der Giraffe, der Knopf der Maus und die Blume des Zebras sind verschwunden. Bis zum Gartenball sind es nur noch wenige Stunden. Tapo zückt sein Notizbuch. Was haben die verschwundenen Dinge gemeinsam?",
     "by": "Von",
-    "age": "5–8 Jahre",
+    "age": "4–7 Jahre",
     "bookOne": "Erstes Buch",
     "sample": "Leseprobe öffnen",
-    "bookTwo": "Tapo und das Geheimnis der verschwundenen Farbe Rosa",
+    "bookTwo": "Tapo und das Geheimnis des verschwundenen Rosa",
     "nextBody": "Im zweiten Buch führt ein neues Rätsel Tapo zu einem Flamingo. Das Buch ist in Vorbereitung.",
     "buyTitle": "Ausgaben bei Amazon",
     "pending": "Amazon KDP prüft die englischen und deutschen Taschenbuch- und Kindle-Ausgaben. Die spanischen und französischen Ausgaben sind in Vorbereitung. Sobald eine Ausgabe erhältlich ist, findest du hier den Link zu Amazon.",
@@ -273,7 +285,11 @@
     "trailerLang": "Zwei Fassungen auf Englisch",
     "trailerOne": "Trailer 1 · Frühere Fassung mit Untertiteln",
     "trailerTwo": "Trailer 2 · Alternative Fassung",
-    "openTrailer": "Video öffnen (MP4)"
+    "openTrailer": "Video öffnen (MP4)",
+    "audienceTitle": "Ein Rätsel zum gemeinsamen Lösen",
+    "audienceBody": "Zum Vorlesen oder für Kinder, die gerade anfangen, selbst zu lesen. Sie können nach Spuren suchen und mitraten, wie es weitergeht. Eine Seite aus Tapos Notizbuch verrät Wissenswertes über den echten Vogel, der die Geschichte inspiriert hat.",
+    "authorTitle": "Über die Autorin",
+    "authorBio": "Linette Florin ist Mutter von vier Kindern und liebt Musik, das Meer, den Wald und das gemeinsame Lesen mit ihren Kindern. Sie schreibt Geschichten, die Kinder für Bücher begeistern."
   },
   "fr": {
     "language": "Langue",
@@ -303,7 +319,7 @@
     "bookTitle": "Tapo et le mystère des objets bleus",
     "heroLine": "Le ruban de la girafe, le bouton de la souris et la fleur du zèbre ont disparu. À quelques heures du bal du jardin, Tapo ouvre son carnet. Quel est le point commun entre les objets disparus ?",
     "by": "Par",
-    "age": "De 5 à 8 ans",
+    "age": "De 4 à 7 ans",
     "bookOne": "Premier livre",
     "sample": "Lire un extrait",
     "bookTwo": "Tapo et le mystère du rose disparu",
@@ -342,6 +358,10 @@
     "trailerLang": "Deux versions en anglais",
     "trailerOne": "Bande-annonce 1 · Version antérieure sous-titrée",
     "trailerTwo": "Bande-annonce 2 · Montage alternatif",
-    "openTrailer": "Ouvrir la vidéo (MP4)"
+    "openTrailer": "Ouvrir la vidéo (MP4)",
+    "audienceTitle": "Une énigme à résoudre ensemble",
+    "audienceBody": "À lire à voix haute en famille ou à découvrir seul quand on commence à lire. Les enfants peuvent chercher les indices et deviner la suite. Une page du carnet de Tapo leur fait découvrir le véritable oiseau qui a inspiré l’histoire.",
+    "authorTitle": "À propos de l’autrice",
+    "authorBio": "Linette Florin est mère de quatre enfants. Elle aime la musique, la mer, la forêt et lire avec ses enfants. Elle écrit des histoires qui donnent aux enfants le goût des livres."
   }
 }

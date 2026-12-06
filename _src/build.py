@@ -109,9 +109,13 @@ def bookpage(l,t,editions):
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
-<p class="author">{t['by']} <strong>Linette Florin</strong></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['trailers']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div></section>
+<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['trailers']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div></section>
 {trailers(t)}
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
+<section class="wrap infogrid">
+<article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
+<article id="author"><h2>{t['authorTitle']}</h2><p>{t['authorBio']}</p></article>
+</section>
 <section class="info"><div class="wrap infogrid"><article id="editions"><h2>{t['buyTitle']}</h2>{sales}</article><article><h2>{t['bookTwo']}</h2><p>{t['nextBody']}</p></article></div></section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
 
