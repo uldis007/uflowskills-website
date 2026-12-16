@@ -21,7 +21,7 @@ EDITION_HOSTS = {"www.amazon."+suffix for suffix in ("com","co.uk","de","fr","es
 ICON = '<span class="arrow" aria-hidden="true">↗</span>'
 
 def route(lang, book=False):
-    return "/" + ("" if lang == "en" else lang + "/") + ("tapo/" if book else "")
+    return "/" + ("" if lang == "en" else lang + "/") + ("parents/" if book == "parents" else "tapo/" if book else "")
 
 def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -56,7 +56,7 @@ def header(l, t, book):
     home = route(l)
     choices = "".join(f'<a href="{route(code,book)}" lang="{code}" hreflang="{code}" data-language="{code}"'+(' aria-current="true"' if code==l else '')+f'>{name}</a>' for code,name in LANGS.items())
     return f'''<a class="skip" href="#main">{t['skip']}</a><header><div class="wrap mast">{brand(home)}
-<nav aria-label="{t['home']}"><a href="{route(l,True)}" {'aria-current="page"' if book else ''}>Tapo</a><a href="{home}#topics">{t['navBooks']}</a><a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
+<nav aria-label="{t['home']}"><a href="{route(l,True)}" {'aria-current="page"' if book is True else ''}>Tapo</a><a href="{home}#topics">{t['navBooks']}</a><a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
 <details class="languages"><summary aria-label="{t['language']} · {LANGS[l]}"><span aria-hidden="true">◎</span> {l.upper()} <span aria-hidden="true">⌄</span></summary><div>{choices}</div></details></div></header>'''
 
 def contact(l,t):
@@ -72,13 +72,18 @@ def contact(l,t):
 
 def homepage(l,t):
     tapo=route(l,True)
-    cards="".join(f'<article><h3>{t["topic"+str(n)]}</h3><p>{t["topic"+str(n)+"Body"]}</p></article>' for n in range(1,5))
+    cards = []
+    for n,href,action,cover,w,h in (
+        (1,tapo,t['shelfTapo'],f'/art/cover-{l}.webp',660,825),
+        (2,route(l,"parents"),t['shelfParents'],'/art/unspinning-parenthood-cover.webp',760,1150)
+    ):
+        cards.append(f'''<article class="shelf-card"><a class="shelf-card-link" href="{href}"><img src="{cover}" alt="" loading="lazy" decoding="async" width="{w}" height="{h}"><div><h3>{t["topic"+str(n)]}</h3><p>{t["topic"+str(n)+"Body"]}</p><span class="shelf-card-action">{action} {ICON}</span></div></a></article>''')
     return f'''<section id="top" class="homehero"><div class="wrap intro">
 <div class="intro-copy"><p class="eyebrow"><span class="rule"></span>UFlow Press</p><h1>{t['homeTitle']}</h1><p class="lead">{t['homeLead']}</p><a class="button" href="{tapo}">{t['meet']} {ICON}</a></div>
 <figure class="garden"><img src="/art/tapo-garden.webp" alt="{t['gardenAlt']}" width="1280" height="1096" fetchpriority="high"><figcaption><span>{t['series']}</span><span>Linette Florin</span></figcaption></figure></div></section>
 <section id="tapo" class="feature"><div class="wrap feature-inner"><a class="thumb" href="{tapo}" aria-label="{t['bookTitle']}"><img src="/art/cover-{l}.webp" width="660" height="825" loading="lazy" alt=""></a>
 <div><p class="eyebrow">{t['series']} · {t['bookOne']}</p><h2>{t['bookTitle']}</h2><p>{t['heroLine']}</p><a class="textlink" href="{tapo}#sample">{t['sample']} {ICON}</a></div></div></section>
-<section id="topics" class="wrap catalog"><h2>{t['topics']}</h2><div class="subjects">{cards}</div></section>
+<section id="topics" class="wrap catalog"><h2>{t['topics']}</h2><div class="subjects shelf-cards">{"".join(cards)}</div></section>
 <section class="info"><div class="wrap infogrid"><article id="about"><h2>{t['aboutTitle']}</h2><p>{t['aboutBody']}</p></article><article id="formats"><h2>{t['formats']}</h2><p>{t['formatsBody']}</p></article></div></section>{contact(l,t)}'''
 
 def book_video(t):
@@ -123,11 +128,20 @@ def bookpage(l,t,editions):
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
 <section class="wrap infogrid">
 <article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
-<article id="author"><h2>{t['authorTitle']}</h2><div class="author-profile"><img class="author-portrait" src="/art/linette-florin-portrait.webp" width="640" height="640" loading="lazy" decoding="async" alt="{t['authorPortraitAlt']}"><p>{t['authorBio']}</p></div></article>
+<article id="author"><h2>{t['authorTitle']}</h2><div class="author-profile"><img class="author-portrait" src="/art/linette-florin-portrait.webp" width="640" height="640" loading="lazy" decoding="async" alt="{t['authorPortraitAlt']}"><p>{t['authorBio']}</p></div><a class="textlink author-social" href="https://www.instagram.com/tapodetective/">{t['tapoInstagram']} {ICON}</a></article>
 </section>
 <section class="info editions-section" id="editions" aria-labelledby="editions-title"><div class="wrap"><h2 id="editions-title">{t['buyTitle']}</h2>{sales}</div></section>
 <section class="wrap next-book-section" id="next-book" aria-labelledby="next-book-title"><h2 id="next-book-title">{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"></figure><p>{t['nextBody']}</p></div></section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
+
+def parentspage(l,t):
+    return f'''<section class="parents-hero"><div class="wrap parents-layout">
+<div class="parents-copy"><a class="textlink parents-back" href="{route(l)}#topics"><span aria-hidden="true">←</span> {t['parentsBack']}</a><p class="eyebrow"><span class="rule"></span>{t['topic2']}</p>
+<h1 lang="en">Unspinning Parenthood</h1><p class="parents-subtitle" lang="en">Raising Independent Children Without Losing Yourself</p>
+<p class="parents-author">{t['by']} <strong>Linette Florin</strong></p><p class="parents-tag">{t['parentsTag']}</p><p class="lead">{t['parentsDesc']}</p>
+<div class="parents-release"><strong>{t['parentsSoon']}</strong><span>{t['paperback']} · {t['kindle']}</span><span>{t['parentsLanguage']}</span></div></div>
+<figure class="parents-cover"><img src="/art/unspinning-parenthood-cover.webp" width="760" height="1150" fetchpriority="high" alt="{t['coverAlt']} «Unspinning Parenthood»"></figure></div></section>
+<section class="wrap parents-inside" aria-labelledby="parents-inside-title"><h2 id="parents-inside-title">{t['parentsInside']}</h2><ul><li>{t['parentsMethod']}</li><li>{t['parentsMissions']}</li><li>{t['parentsExperiment']}</li></ul></section>'''
 
 def html(l,book,editions):
     t = {k:escape(v,quote=True) for k,v in COPY[l].items()}
@@ -135,10 +149,16 @@ def html(l,book,editions):
     title = (t['series']+' | ' if book else '')+'UFlow Skills'+('' if book else ' · '+t['homeTitle'])
     desc = t['heroLine'] if book else t['homeLead']
     image = '/art/cover-'+l+'.webp' if book else '/art/tapo-garden.webp'
+    if book == 'parents':
+        title = 'Unspinning Parenthood | UFlow Skills'
+        desc = t['parentsDesc']
+        image = '/art/unspinning-parenthood-cover.webp'
     publisher = {"@type":"Organization","@id":ORIGIN+"/#organization","name":"UFlow Skills","alternateName":"UFlow Press","url":ORIGIN+"/","logo":ORIGIN+"/logo-512.png"}
     website = {"@type":"WebSite","@id":ORIGIN+"/#website","url":ORIGIN+"/","name":"UFlow Skills","inLanguage":list(LANGS),"publisher":{"@id":publisher["@id"]}}
     graph = [publisher, website]
-    if book:
+    if book == 'parents':
+        graph.append({'@type':'Book','name':'Unspinning Parenthood','inLanguage':'en','url':ORIGIN+href,'image':ORIGIN+image,'author':{'@type':'Person','name':'Linette Florin'},'publisher':{'@id':publisher['@id']}})
+    elif book:
         graph.append({"@type":"Book","name":COPY[l]["bookTitle"],"inLanguage":l,"url":ORIGIN+href,"image":ORIGIN+image,"author":{"@type":"Person","name":"Linette Florin"},"isPartOf":{"@type":"BookSeries","name":COPY[l]["series"]},"publisher":{"@id":publisher["@id"]}})
     structured = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace("<","\\u003c")
     alternate = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{route(code,book)}">' for code in LANGS)
@@ -151,14 +171,14 @@ def html(l,book,editions):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
-</head><body>{header(l,t,book)}<main id="main">{bookpage(l,t,editions) if book else homepage(l,t)}</main>
+</head><body>{header(l,t,book)}<main id="main">{parentspage(l,t) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
 <footer><div class="wrap">{brand(route(l))}<span>© 2026 UFlow Skills · UFlow Press</span><a href="{route(l)}#contact">{t['navContact']}</a></div></footer></body></html>'''
 
 def main():
     editions = editions_with_qr(json.loads((SRC / "editions.json").read_text(encoding="utf-8")))
     links = []
     for l in LANGS:
-        for book in (False, True):
+        for book in (False, True, "parents"):
             path = route(l, book)
             write(ROOT / path.strip("/") / "index.html", html(l, book, editions))
             links.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")

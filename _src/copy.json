@@ -71,7 +71,19 @@
     "videoHeading": "Can you find the missing blue things?",
     "videoLead": "Three blue things have vanished. Look for clues with Tapo!",
     "openVideo": "Open the video",
-    "downloadQr": "Download QR code"
+    "downloadQr": "Download QR code",
+    "shelfTapo": "Explore Tapo",
+    "shelfParents": "Explore the book",
+    "parentsTag": "Childhood is not a project. Parenthood is not a performance.",
+    "parentsDesc": "A practical, compassionate guide for parents who want to raise curious, independent children without losing themselves in the process. Linette Florin combines life as a mother of four with research insights and small steps families can try at home.",
+    "parentsInside": "Inside the book",
+    "parentsMethod": "The UNSPIN Method",
+    "parentsMissions": "50 discovery missions for curious kids",
+    "parentsExperiment": "A 30-day family experiment",
+    "parentsSoon": "Coming soon to Amazon",
+    "parentsLanguage": "English edition only",
+    "parentsBack": "Back to the bookshelf",
+    "tapoInstagram": "Follow Tapo on Instagram"
   },
   "es": {
     "language": "Idioma",
@@ -145,7 +157,19 @@
     "videoHeading": "¿Encontrarás las cosas azules perdidas?",
     "videoLead": "Han desaparecido tres cosas azules. ¡Busca pistas con Tapo!",
     "openVideo": "Abrir el vídeo",
-    "downloadQr": "Descargar el código QR"
+    "downloadQr": "Descargar el código QR",
+    "shelfTapo": "Descubre a Tapo",
+    "shelfParents": "Descubre el libro",
+    "parentsTag": "La infancia no es un proyecto. Criar no es una actuación.",
+    "parentsDesc": "Una guía práctica y cercana para quienes quieren criar niños curiosos y autónomos sin olvidarse de sí mismos. Linette Florin combina su experiencia como madre de cuatro hijos con aportes de la investigación y pequeños pasos que se pueden probar en familia.",
+    "parentsInside": "Dentro del libro",
+    "parentsMethod": "El método UNSPIN",
+    "parentsMissions": "50 misiones de descubrimiento para niños curiosos",
+    "parentsExperiment": "Un experimento de 30 días en familia",
+    "parentsSoon": "Próximamente en Amazon",
+    "parentsLanguage": "Edición solo en inglés",
+    "parentsBack": "Volver a la estantería",
+    "tapoInstagram": "Sigue a Tapo en Instagram"
   },
   "lv": {
     "language": "Valoda",
@@ -219,7 +243,19 @@
     "videoHeading": "Vai Tu atradīsi pazudušās zilās lietas?",
     "videoLead": "Pazudušas trīs zilas lietas. Meklē pavedienus kopā ar Tapo!",
     "openVideo": "Atvērt video",
-    "downloadQr": "Lejupielādēt QR kodu"
+    "downloadQr": "Lejupielādēt QR kodu",
+    "shelfTapo": "Iepazīsti Tapo",
+    "shelfParents": "Iepazīsti grāmatu",
+    "parentsTag": "Bērnība nav projekts. Audzināšana nav priekšnesums.",
+    "parentsDesc": "Praktisks, iejūtīgs ceļvedis vecākiem, kuri vēlas audzināt zinātkārus un patstāvīgus bērnus, nezaudējot sevi. Linette Florin apvieno četru bērnu mammas pieredzi ar pētījumos gūtām atziņām un maziem soļiem, ko ģimene var izmēģināt ikdienā.",
+    "parentsInside": "Grāmatā atradīsi",
+    "parentsMethod": "UNSPIN metodi",
+    "parentsMissions": "50 atklājumu uzdevumus zinātkāriem bērniem",
+    "parentsExperiment": "30 dienu eksperimentu ģimenei",
+    "parentsSoon": "Drīzumā Amazon",
+    "parentsLanguage": "Izdevums tikai angļu valodā",
+    "parentsBack": "Atpakaļ pie grāmatu plaukta",
+    "tapoInstagram": "Seko Tapo Instagram"
   },
   "de": {
     "language": "Sprache",
@@ -293,7 +329,19 @@
     "videoHeading": "Findest du die verschwundenen blauen Dinge?",
     "videoLead": "Drei blaue Dinge sind verschwunden. Geh mit Tapo auf Spurensuche!",
     "openVideo": "Video öffnen",
-    "downloadQr": "QR-Code herunterladen"
+    "downloadQr": "QR-Code herunterladen",
+    "shelfTapo": "Tapo entdecken",
+    "shelfParents": "Das Buch entdecken",
+    "parentsTag": "Kindheit ist kein Projekt. Elternsein ist keine Vorführung.",
+    "parentsDesc": "Ein praktischer, einfühlsamer Ratgeber für Eltern, die neugierige und selbstständige Kinder begleiten möchten, ohne sich dabei selbst zu verlieren. Linette Florin verbindet ihre Erfahrung als vierfache Mutter mit Erkenntnissen aus der Forschung und kleinen Schritten für den Familienalltag.",
+    "parentsInside": "Das erwartet dich im Buch",
+    "parentsMethod": "Die UNSPIN-Methode",
+    "parentsMissions": "50 Entdeckungsaufgaben für neugierige Kinder",
+    "parentsExperiment": "Ein 30-Tage-Experiment für die Familie",
+    "parentsSoon": "Demnächst bei Amazon",
+    "parentsLanguage": "Nur auf Englisch erhältlich",
+    "parentsBack": "Zurück zum Bücherregal",
+    "tapoInstagram": "Tapo auf Instagram folgen"
   },
   "fr": {
     "language": "Langue",
@@ -367,6 +415,18 @@
     "videoHeading": "Sauras-tu retrouver les objets bleus disparus ?",
     "videoLead": "Trois objets bleus ont disparu. Cherche les indices avec Tapo !",
     "openVideo": "Ouvrir la vidéo",
-    "downloadQr": "Télécharger le code QR"
+    "downloadQr": "Télécharger le code QR",
+    "shelfTapo": "Découvrir Tapo",
+    "shelfParents": "Découvrir le livre",
+    "parentsTag": "L’enfance n’est pas un projet. Être parent n’est pas une performance.",
+    "parentsDesc": "Un guide pratique et bienveillant pour les parents qui souhaitent élever des enfants curieux et autonomes sans s’oublier. Mère de quatre enfants, Linette Florin associe son expérience à des éclairages issus de la recherche et à de petits pas à essayer en famille.",
+    "parentsInside": "Dans le livre",
+    "parentsMethod": "La méthode UNSPIN",
+    "parentsMissions": "50 missions de découverte pour les enfants curieux",
+    "parentsExperiment": "Une expérience de 30 jours en famille",
+    "parentsSoon": "Bientôt sur Amazon",
+    "parentsLanguage": "Parution en anglais uniquement",
+    "parentsBack": "Retour à la bibliothèque",
+    "tapoInstagram": "Suivre Tapo sur Instagram"
   }
 }
