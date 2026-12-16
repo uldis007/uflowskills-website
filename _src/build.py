@@ -81,21 +81,30 @@ def homepage(l,t):
 <section id="topics" class="wrap catalog"><h2>{t['topics']}</h2><div class="subjects">{cards}</div></section>
 <section class="info"><div class="wrap infogrid"><article id="about"><h2>{t['aboutTitle']}</h2><p>{t['aboutBody']}</p></article><article id="formats"><h2>{t['formats']}</h2><p>{t['formatsBody']}</p></article></div></section>{contact(l,t)}'''
 
-def trailers(t):
-    videos = []
-    for number, label in enumerate(("trailerOne", "trailerTwo"), start=1):
-        basename = f"/art/tapo-trailer-{number}"
-        width, height = (720, 1280) if number == 1 else (1280, 720)
-        videos.append(f'''<figure class="trailer trailer-{number}">
-<figcaption id="trailer-label-{number}">{t[label]}</figcaption>
-<video controls playsinline preload="none" width="{width}" height="{height}" poster="{basename}.webp" aria-labelledby="trailer-label-{number}">
-<source src="{basename}.mp4" type="video/mp4">
-</video>
-<a class="trailer-file" href="{basename}.mp4" aria-describedby="trailer-label-{number}">{t['openTrailer']} {ICON}</a>
-</figure>''')
-    return f'''<section id="trailers" class="trailer-section"><div class="wrap preview">
-<div class="section-title"><h2>{t['trailers']}</h2><p>{t['trailerLang']}</p></div>
-<div class="trailer-grid">{''.join(videos)}</div></div></section>'''
+def book_video(t):
+    return f'''<section id="trailers" class="wrap story-video" aria-labelledby="story-video-title">
+<div class="story-video-copy"><h2 id="story-video-title">{t['videoHeading']}</h2><p>{t['videoLead']}</p><a class="textlink" href="/art/tapo-trailer-1.mp4">{t['openVideo']} {ICON}</a></div>
+<video controls playsinline preload="none" width="720" height="1280" poster="/art/tapo-trailer-1.webp" aria-labelledby="story-video-title"><source src="/art/tapo-trailer-1.mp4" type="video/mp4"></video>
+</section>'''
+
+def edition_cards(l,t,editions):
+    lv_languages = {"en":"Angļu valodā","de":"Vācu valodā","fr":"Franču valodā","es":"Spāņu valodā"}
+    groups=[]
+    for code in (lv_languages if l == "lv" else (l,)):
+        label=escape(lv_languages[code]) if l == "lv" else ""
+        cards=[]
+        for e in editions:
+            if e['lang'] != code:
+                continue
+            fmt=t[e['format']]
+            context=f"{label} · {fmt}" if label else fmt
+            cards.append(f'''<div class="edition-card"><h{'4' if label else '3'}>{fmt}</h{'4' if label else '3'}><a class="button edition-buy" href="{e['url']}" aria-label="{t['purchase']} · {context}">{t['purchase']} {ICON}</a><a class="edition-qr" href="{e['qr']}" download="Tapo-{code}-{e['format']}-QR.svg" aria-label="{t['downloadQr']} · {context}"><img src="{e['qr']}" width="88" height="88" alt="" loading="lazy"><span>{t['downloadQr']}</span></a></div>''')
+        if cards:
+            grid=f'<div class="edition-grid">{"".join(cards)}</div>'
+            groups.append(f'<section class="edition-language" aria-labelledby="ed-{code}"><h3 id="ed-{code}">{label}</h3>{grid}</section>' if label else grid)
+    if not groups and t["pending"]:
+        return f'<p>{t["pending"]}</p>'
+    return '<div class="edition-languages">' + "".join(groups) + '</div>' if l == "lv" else "".join(groups)
 
 def bookpage(l,t,editions):
     cover_language = "de" if l == "de" else "en"
@@ -104,20 +113,20 @@ def bookpage(l,t,editions):
         img=f"/art/page-{n}-{l}.webp"
         cards.append(f'''<article class="sample-page"><a class="page-image" href="{img}" data-preview="{n}" aria-label="{ENLARGE[l]} {n}"><img width="920" height="1150" src="{img}" loading="lazy" alt="{t[key]}"><span aria-hidden="true">⤢</span></a>
 <div class="page-label">{t['page']} {n}</div><details class="transcript"><summary>{READ_TEXT[l]}</summary><p>{escape(EXCERPTS[l][n-2])}</p></details></article>''')
-    sales="".join(f'''<div class="edition"><div><b>{LANGS[e['lang']]} · {t[e['format']]}</b><a class="textlink" href="{e['url']}" aria-label="{t['purchase']} · {escape(LANGS[e['lang']])} · {t[e['format']]}">{t['purchase']} {ICON}</a></div><a href="{e['qr']}" download="Tapo-{e['lang']}-{e['format']}-QR.svg"><img src="{e['qr']}" width="112" height="112" alt="{t['qr']} · {LANGS[e['lang']]} · {t[e['format']]}"></a></div>''' for e in sorted(editions, key=lambda e: e['lang'] != l))
-    if t["pending"]:
-        sales+=f'<p class="fine">{t["pending"]}</p>'
+    sales=edition_cards(l,t,editions)
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
-<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['trailers']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div></section>
-{trailers(t)}
+<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div>
+{book_video(t)}
+</section>
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
 <section class="wrap infogrid">
 <article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
 <article id="author"><h2>{t['authorTitle']}</h2><div class="author-profile"><img class="author-portrait" src="/art/linette-florin-portrait.webp" width="640" height="640" loading="lazy" decoding="async" alt="{t['authorPortraitAlt']}"><p>{t['authorBio']}</p></div></article>
 </section>
-<section class="info"><div class="wrap infogrid"><article id="editions"><h2>{t['buyTitle']}</h2>{sales}</article><article id="next-book"><h2>{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"><figcaption lang="{cover_language}">{LANGS[cover_language]}</figcaption></figure><p>{t['nextBody']}</p></div></article></div></section>
+<section class="info editions-section" id="editions" aria-labelledby="editions-title"><div class="wrap"><h2 id="editions-title">{t['buyTitle']}</h2>{sales}</div></section>
+<section class="wrap next-book-section" id="next-book" aria-labelledby="next-book-title"><h2 id="next-book-title">{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"></figure><p>{t['nextBody']}</p></div></section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
 
 def html(l,book,editions):
