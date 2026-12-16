@@ -139,7 +139,7 @@ def parentspage(l,t):
 <div class="parents-copy"><a class="textlink parents-back" href="{route(l)}#topics"><span aria-hidden="true">←</span> {t['parentsBack']}</a><p class="eyebrow"><span class="rule"></span>{t['topic2']}</p>
 <h1 lang="en">Unspinning Parenthood</h1><p class="parents-subtitle" lang="en">Raising Independent Children Without Losing Yourself</p>
 <p class="parents-author">{t['by']} <strong>Linette Florin</strong></p><p class="parents-tag">{t['parentsTag']}</p><p class="lead">{t['parentsDesc']}</p>
-<div class="parents-release"><strong>{t['parentsSoon']}</strong><span>{t['paperback']} · {t['kindle']}</span><span>{t['parentsLanguage']}</span></div></div>
+<div class="parents-release"><strong>{t['parentsSoon']}</strong><span>{t['paperback']} · {t['kindle']}</span></div></div>
 <figure class="parents-cover"><img src="/art/unspinning-parenthood-cover.webp" width="760" height="1150" fetchpriority="high" alt="{t['coverAlt']} «Unspinning Parenthood»"></figure></div></section>
 <section class="wrap parents-inside" aria-labelledby="parents-inside-title"><h2 id="parents-inside-title">{t['parentsInside']}</h2><ul><li>{t['parentsMethod']}</li><li>{t['parentsMissions']}</li><li>{t['parentsExperiment']}</li></ul></section>'''
 
