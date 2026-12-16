@@ -79,7 +79,7 @@ def homepage(l,t):
     ):
         cards.append(f'''<article class="shelf-card"><a class="shelf-card-link" href="{href}"><img src="{cover}" alt="" loading="lazy" decoding="async" width="{w}" height="{h}"><div><h3>{t["topic"+str(n)]}</h3><p>{t["topic"+str(n)+"Body"]}</p><span class="shelf-card-action">{action} {ICON}</span></div></a></article>''')
     return f'''<section id="top" class="homehero"><div class="wrap intro">
-<div class="intro-copy"><p class="eyebrow"><span class="rule"></span>UFlow Press</p><h1>{t['homeTitle']}</h1><p class="lead">{t['homeLead']}</p><a class="button" href="{tapo}">{t['meet']} {ICON}</a></div>
+<div class="intro-copy"><h1>{t['homeTitle']}</h1><p class="lead">{t['homeLead']}</p><a class="button" href="{tapo}">{t['meet']} {ICON}</a></div>
 <figure class="garden"><img src="/art/tapo-garden.webp" alt="{t['gardenAlt']}" width="1280" height="1096" fetchpriority="high"><figcaption><span>{t['series']}</span><span>Linette Florin</span></figcaption></figure></div></section>
 <section id="tapo" class="feature"><div class="wrap feature-inner"><a class="thumb" href="{tapo}" aria-label="{t['bookTitle']}"><img src="/art/cover-{l}.webp" width="660" height="825" loading="lazy" alt=""></a>
 <div><p class="eyebrow">{t['series']} · {t['bookOne']}</p><h2>{t['bookTitle']}</h2><p>{t['heroLine']}</p><a class="textlink" href="{tapo}#sample">{t['sample']} {ICON}</a></div></div></section>
@@ -153,7 +153,7 @@ def html(l,book,editions):
         title = 'Unspinning Parenthood | UFlow Skills'
         desc = t['parentsDesc']
         image = '/art/unspinning-parenthood-cover.webp'
-    publisher = {"@type":"Organization","@id":ORIGIN+"/#organization","name":"UFlow Skills","alternateName":"UFlow Press","url":ORIGIN+"/","logo":ORIGIN+"/logo-512.png"}
+    publisher = {"@type":"Organization","@id":ORIGIN+"/#organization","name":"UFlow Skills","url":ORIGIN+"/","logo":ORIGIN+"/logo-512.png"}
     website = {"@type":"WebSite","@id":ORIGIN+"/#website","url":ORIGIN+"/","name":"UFlow Skills","inLanguage":list(LANGS),"publisher":{"@id":publisher["@id"]}}
     graph = [publisher, website]
     if book == 'parents':
@@ -172,7 +172,7 @@ def html(l,book,editions):
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
 </head><body>{header(l,t,book)}<main id="main">{parentspage(l,t) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
-<footer><div class="wrap">{brand(route(l))}<span>© 2026 UFlow Skills · UFlow Press</span><a href="{route(l)}#contact">{t['navContact']}</a></div></footer></body></html>'''
+<footer><div class="wrap">{brand(route(l))}<span>© 2026 UFlow Skills</span><a href="{route(l)}#contact">{t['navContact']}</a></div></footer></body></html>'''
 
 def main():
     editions = editions_with_qr(json.loads((SRC / "editions.json").read_text(encoding="utf-8")))
