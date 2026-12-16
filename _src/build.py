@@ -104,9 +104,9 @@ def bookpage(l,t,editions):
         img=f"/art/page-{n}-{l}.webp"
         cards.append(f'''<article class="sample-page"><a class="page-image" href="{img}" data-preview="{n}" aria-label="{ENLARGE[l]} {n}"><img width="920" height="1150" src="{img}" loading="lazy" alt="{t[key]}"><span aria-hidden="true">⤢</span></a>
 <div class="page-label">{t['page']} {n}</div><details class="transcript"><summary>{READ_TEXT[l]}</summary><p>{escape(EXCERPTS[l][n-2])}</p></details></article>''')
-    sales="".join(f'''<div class="edition"><div><b>{LANGS[e['lang']]} · {t[e['format']]}</b><a class="textlink" href="{e['url']}">{t['purchase']} {ICON}</a></div><a href="{e['qr']}" download="Tapo-{e['lang']}-{e['format']}-QR.svg"><img src="{e['qr']}" width="112" height="112" alt="{t['qr']} · {LANGS[e['lang']]} · {t[e['format']]}"></a></div>''' for e in editions)
-    if not sales:
-        sales=f'<p>{t["pending"]}</p>'
+    sales="".join(f'''<div class="edition"><div><b>{LANGS[e['lang']]} · {t[e['format']]}</b><a class="textlink" href="{e['url']}" aria-label="{t['purchase']} · {escape(LANGS[e['lang']])} · {t[e['format']]}">{t['purchase']} {ICON}</a></div><a href="{e['qr']}" download="Tapo-{e['lang']}-{e['format']}-QR.svg"><img src="{e['qr']}" width="112" height="112" alt="{t['qr']} · {LANGS[e['lang']]} · {t[e['format']]}"></a></div>''' for e in sorted(editions, key=lambda e: e['lang'] != l))
+    if t["pending"]:
+        sales+=f'<p class="fine">{t["pending"]}</p>'
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
