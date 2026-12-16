@@ -193,7 +193,10 @@ html:has(dialog[open]) { overflow:hidden; }
 .parents-inside { padding-block:clamp(30px,5vw,62px); }
 .parents-inside ul { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,2vw,22px); list-style:none; padding:0; margin:1.1rem 0 0; }
 .parents-inside li { padding:clamp(12px,2vw,21px); border:1px solid var(--line); border-top:2px solid var(--gold); border-radius:6px; background:var(--white); font-weight:600; }
-.author-social { margin-top:.6rem; }
+/* Shared account link for the contacts and author sections. */
+.instagram-link { display:inline-flex; align-items:center; gap:.55rem; margin-top:.75rem; min-height:44px; padding:.35rem .7rem; border:1px solid var(--line); border-radius:6px; background:var(--white); color:var(--ink); font-weight:700; line-height:1.2; text-decoration:none; }
+.instagram-link svg { flex:none; }
+.instagram-link:hover { border-color:currentColor; text-decoration:underline; text-underline-offset:.18em; }
 @media (max-width:640px) {
   .subjects.shelf-cards,.parents-layout,.parents-inside ul { grid-template-columns:1fr; }
   .parents-cover img { width:min(100%,215px); }

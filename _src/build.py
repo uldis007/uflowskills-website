@@ -59,10 +59,15 @@ def header(l, t, book):
 <nav aria-label="{t['home']}"><a href="{route(l,True)}" {'aria-current="page"' if book is True else ''}>Tapo</a><a href="{home}#topics">{t['navBooks']}</a><a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
 <details class="languages"><summary aria-label="{t['language']} · {LANGS[l]}"><span aria-hidden="true">◎</span> {l.upper()} <span aria-hidden="true">⌄</span></summary><div>{choices}</div></details></div></header>'''
 
+def instagram_link(account, label):
+    icon = '<svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>'
+    return f'<a class="instagram-link" href="https://www.instagram.com/{account}/" aria-label="{label}: {account}">{icon}<span>{account}</span></a>'
+
+
 def contact(l,t):
     optvals = ("Jautājums","Grāmatas tēmas ideja","Sadarbības piedāvājums","Cits")
     opts = "".join(f'<option value="{v}">{t[k]}</option>' for v,k in zip(optvals,("f_topic_q","f_topic_idea","f_topic_partner","f_topic_other")))
-    return f'''<section id="contact" class="contact"><div class="wrap split"><div><h2>{t['contactTitle']}</h2><p>{t['contactBody']}</p></div>
+    return f'''<section id="contact" class="contact"><div class="wrap split"><div><h2>{t['contactTitle']}</h2><p>{t['contactBody']}</p>{instagram_link('tapodetective', t['tapoInstagram'])}</div>
 <form action="https://api.web3forms.com/submit" method="post" id="contact-form" data-sending="{t['f_sending']}" data-success="{t['f_success']}" data-error="{t['f_error']}">
 <input type="hidden" name="access_key" value="{escape(FORM_KEY)}"><input type="hidden" name="from_name" value="UFlow Skills"><input type="hidden" name="subject" value="UFlow Skills"><input type="hidden" name="valoda" value="{l.upper()}">
 <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" autocomplete="off">
@@ -128,7 +133,7 @@ def bookpage(l,t,editions):
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
 <section class="wrap infogrid">
 <article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
-<article id="author"><h2>{t['authorTitle']}</h2><div class="author-profile"><img class="author-portrait" src="/art/linette-florin-portrait.webp" width="640" height="640" loading="lazy" decoding="async" alt="{t['authorPortraitAlt']}"><p>{t['authorBio']}</p></div><a class="textlink author-social" href="https://www.instagram.com/tapodetective/">{t['tapoInstagram']} {ICON}</a></article>
+<article id="author"><h2>{t['authorTitle']}</h2><div class="author-profile"><img class="author-portrait" src="/art/linette-florin-portrait.webp" width="640" height="640" loading="lazy" decoding="async" alt="{t['authorPortraitAlt']}"><p>{t['authorBio']}</p></div>{instagram_link('tapodetective', t['tapoInstagram'])}</article>
 </section>
 <section class="info editions-section" id="editions" aria-labelledby="editions-title"><div class="wrap"><h2 id="editions-title">{t['buyTitle']}</h2>{sales}</div></section>
 <section class="wrap next-book-section" id="next-book" aria-labelledby="next-book-title"><h2 id="next-book-title">{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"></figure><p>{t['nextBody']}</p></div></section>
