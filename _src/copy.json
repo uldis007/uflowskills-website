@@ -18,7 +18,7 @@
     "topic4": "Practical guides",
     "topic4Body": "One everyday problem at a time, with steps you can put into practice.",
     "formats": "Reading formats",
-    "formatsBody": "Our first Tapo book is being prepared for Kindle and paperback. Hardcover editions are planned for future collections.",
+    "formatsBody": "Our first Tapo book is available as a Kindle e-book and a paperback in English, German, Spanish and French. A hardcover collection of the first Tapo stories is planned.",
     "aboutTitle": "About UFlow Skills",
     "aboutBody": "We’re an independent publishing brand. Under the UFlow Press imprint, we create illustrated stories and practical books for everyday life.",
     "contactTitle": "Get in touch",
@@ -31,9 +31,9 @@
     "bookOne": "Book one",
     "sample": "Read a sample",
     "bookTwo": "Tapo and the Mystery of the Missing Pink",
-    "nextBody": "In the second book, a new mystery leads Tapo to a flamingo. The book is in preparation.",
+    "nextBody": "In the second book, Tapo helps a little grey chick and his dad solve the mystery of the missing pink. The book is in preparation.",
     "buyTitle": "Amazon editions",
-    "pending": "English and German paperback and Kindle editions are under review at Amazon KDP. Spanish and French editions are in preparation. Amazon links will appear here as editions become available.",
+    "pending": "",
     "look": "Inside the book",
     "page": "Page",
     "close": "Close",
@@ -70,7 +70,8 @@
     "audienceTitle": "A mystery to solve together",
     "audienceBody": "Read it aloud together or let children who are starting to read try it on their own. They can look for clues and guess what happens next. A page from Tapo’s notebook shares facts about the real bird behind the story.",
     "authorTitle": "About the author",
-    "authorBio": "Linette Florin is a mother of four who loves music, the sea, the forest and reading together with her children. She writes stories that make kids fall in love with books."
+    "authorBio": "Linette Florin is a mother of four who believes the best adventures begin with a good book and a curious question. She plays the piano and sings, and she loves long walks by the sea and through the forest and travelling with her family. Some of Tapo's clues were first spotted on those walks. At home she is always inventing games, puzzles and stories for her children, and reading has always been a family ritual: books on her own, books read aloud, and books that spark \"What happens next?\" at bedtime. She writes stories that make children want to turn the page by themselves, because her greatest wish is that kids discover reading as pure joy. Tapo the Animal Detective is her first picture book series.",
+    "authorPortraitAlt": "Illustrated portrait of Linette Florin"
   },
   "es": {
     "language": "Idioma",
@@ -91,7 +92,7 @@
     "topic4": "Guías prácticas",
     "topic4Body": "Un problema cotidiano en cada guía, con pasos fáciles de seguir.",
     "formats": "Formatos de lectura",
-    "formatsBody": "Preparamos el primer libro de Tapo en formato Kindle y en tapa blanda. Las futuras recopilaciones podrán tener una edición en tapa dura.",
+    "formatsBody": "El primer libro de Tapo ya está disponible en Kindle y en tapa blanda en inglés, alemán, español y francés. Está prevista una recopilación en tapa dura de las primeras historias de Tapo.",
     "aboutTitle": "Sobre UFlow Skills",
     "aboutBody": "Somos una marca editorial independiente. Bajo el sello UFlow Press creamos historias ilustradas y libros prácticos para la vida cotidiana.",
     "contactTitle": "Escríbenos",
@@ -104,9 +105,9 @@
     "bookOne": "Primer libro",
     "sample": "Leer una muestra",
     "bookTwo": "Tapo y el misterio del rosa perdido",
-    "nextBody": "En el segundo libro, un nuevo misterio lleva a Tapo hasta un flamenco. El libro está en preparación.",
+    "nextBody": "En el segundo libro, Tapo ayuda a un pequeño polluelo gris y a su papá a resolver el misterio del rosa perdido. El libro está en preparación.",
     "buyTitle": "Ediciones en Amazon",
-    "pending": "Amazon KDP está revisando las ediciones en inglés y alemán, tanto en tapa blanda como para Kindle. Las ediciones en español y francés están en preparación. Los enlaces a Amazon se añadirán cuando estén disponibles.",
+    "pending": "",
     "look": "Dentro del libro",
     "page": "Página",
     "close": "Cerrar",
@@ -143,7 +144,8 @@
     "audienceTitle": "Un misterio para resolver juntos",
     "audienceBody": "Ideal para leer en voz alta en familia o para los niños que empiezan a leer solos. Pueden buscar pistas y adivinar qué pasará después. Una página de la libreta de Tapo cuenta curiosidades sobre el pájaro real que inspiró la historia.",
     "authorTitle": "Sobre la autora",
-    "authorBio": "Linette Florin es madre de cuatro hijos y le encantan la música, el mar, el bosque y leer con sus hijos. Escribe historias que hacen que los niños se enamoren de los libros."
+    "authorBio": "Linette Florin es madre de cuatro hijos y está convencida de que las mejores aventuras empiezan con un buen libro y una pregunta curiosa. Toca el piano y canta, y le encantan los largos paseos junto al mar y por el bosque y viajar en familia. Algunas de las pistas de Tapo las descubrió precisamente en esos paseos. Para sus hijos inventa sin parar juegos, acertijos e historias, y la lectura siempre ha sido un ritual familiar: libros para leer a solas, libros para leer en voz alta y libros que, a la hora de dormir, hacen preguntar: «¿Y qué pasa después?». Escribe historias que invitan a los niños a pasar las páginas por sí mismos, porque su mayor deseo es que descubran la lectura como pura alegría. «Tapo, detective de animales» es su primera serie de álbumes ilustrados.",
+    "authorPortraitAlt": "Retrato ilustrado de Linette Florin"
   },
   "lv": {
     "language": "Valoda",
@@ -164,7 +166,7 @@
     "topic4": "Praktiski ceļveži",
     "topic4Body": "Katrā grāmatā viena ikdienas problēma un saprotami soļi tās risināšanai.",
     "formats": "Grāmatu formāti",
-    "formatsBody": "Pirmo Tapo grāmatu gatavojam Kindle formātā un mīkstajos vākos. Nākotnē plānots arī stāstu krājums cietajos vākos.",
+    "formatsBody": "Pirmā Tapo grāmata jau pieejama Kindle formātā un mīkstajos vākos angļu, vācu, spāņu un franču valodā. Plānots arī pirmo Tapo stāstu krājums cietajos vākos.",
     "aboutTitle": "Par UFlow Skills",
     "aboutBody": "UFlow Skills ir neatkarīgs izdevniecības zīmols. Ar UFlow Press vārdu veidojam ilustrētus stāstus un praktiskas grāmatas ikdienai.",
     "contactTitle": "Sazinies ar mums",
@@ -177,9 +179,9 @@
     "bookOne": "Pirmā grāmata",
     "sample": "Ieskaties grāmatā",
     "bookTwo": "Tapo un pazudušās rozā krāsas noslēpums",
-    "nextBody": "Otrajā grāmatā jauns noslēpums aizved Tapo pie flamingo. Grāmata ir sagatavošanā.",
+    "nextBody": "Otrajā grāmatā Tapo palīdz mazam pelēkam flamingo cālim un viņa tētim atrisināt pazudušās rozā krāsas noslēpumu. Grāmata ir sagatavošanā.",
     "buyTitle": "Izdevumi Amazon",
-    "pending": "Amazon KDP izskata grāmatas angļu un vācu izdevumus mīkstajos vākos un Kindle formātā. Spāņu un franču izdevumi ir sagatavošanā. Saites uz Amazon parādīsies, kad izdevumi būs pieejami.",
+    "pending": "",
     "look": "Grāmatas lappuses",
     "page": "Lappuse",
     "close": "Aizvērt",
@@ -216,7 +218,8 @@
     "audienceTitle": "Noslēpums, ko atšķetināt kopā",
     "audienceBody": "Grāmatu var lasīt skaļi kopā vai patstāvīgi, kad bērns sāk lasīt pats. Aicini bērnu meklēt pavedienus un minēt, kas notiks tālāk. Tapo piezīmju grāmatiņas lappusē var uzzināt par īsto putnu, kas iedvesmoja stāstu.",
     "authorTitle": "Par autori",
-    "authorBio": "Linette Florin ir četru bērnu mamma. Viņai patīk mūzika, jūra, mežs un kopīga lasīšana ar bērniem. Viņa raksta stāstus, kas palīdz bērniem iemīlēt grāmatas."
+    "authorBio": "Linette Florin ir četru bērnu māte, un viņa ir pārliecināta, ka vislabākie piedzīvojumi sākas ar labu grāmatu un ziņkārīgu jautājumu. Viņa spēlē klavieres un dzied, un viņai patīk garas pastaigas gar jūru un pa mežu un ceļojumi kopā ar ģimeni. Dažus Tapo pavedienus viņa pirmo reizi pamanīja tieši šajās pastaigās. Saviem bērniem viņa nemitīgi izdomā spēles, uzdevumus un stāstus, un lasīšana viņas ģimenē vienmēr bijusi īpašs rituāls: grāmatas pašai, grāmatas, ko lasīt priekšā, un stāsti, pēc kuriem vakarā visi jautā: “Un kas notika tālāk?” Viņa raksta stāstus, kuros bērniem pašiem gribas šķirt nākamo lappusi, jo viņas lielākā vēlēšanās ir, lai bērni lasīšanā atrastu īstu prieku. “Tapo – dzīvnieku detektīvs” ir viņas pirmā bilžu grāmatu sērija.",
+    "authorPortraitAlt": "Linette Florin ilustrētais portrets"
   },
   "de": {
     "language": "Sprache",
@@ -237,7 +240,7 @@
     "topic4": "Praktische Ratgeber",
     "topic4Body": "Ein Alltagsproblem pro Buch, mit verständlichen Schritten zur Lösung.",
     "formats": "Leseformate",
-    "formatsBody": "Das erste Tapo-Buch erscheint als Kindle-E-Book und Taschenbuch. Für spätere Sammelbände ist auch eine gebundene Ausgabe geplant.",
+    "formatsBody": "Das erste Tapo-Buch ist als Kindle-E-Book und Taschenbuch auf Englisch, Deutsch, Spanisch und Französisch erhältlich. Ein gebundener Sammelband der ersten Tapo-Geschichten ist geplant.",
     "aboutTitle": "Über UFlow Skills",
     "aboutBody": "Wir sind eine unabhängige Verlagsmarke. Unter dem Namen UFlow Press entwickeln wir illustrierte Geschichten und praktische Bücher für den Alltag.",
     "contactTitle": "Schreib uns",
@@ -250,9 +253,9 @@
     "bookOne": "Erstes Buch",
     "sample": "Leseprobe öffnen",
     "bookTwo": "Tapo und das Geheimnis des verschwundenen Rosa",
-    "nextBody": "Im zweiten Buch führt ein neues Rätsel Tapo zu einem Flamingo. Das Buch ist in Vorbereitung.",
+    "nextBody": "Im zweiten Buch hilft Tapo einem kleinen grauen Küken und seinem Papa, das Geheimnis des verschwundenen Rosa zu lösen. Das Buch ist in Vorbereitung.",
     "buyTitle": "Ausgaben bei Amazon",
-    "pending": "Amazon KDP prüft die englischen und deutschen Taschenbuch- und Kindle-Ausgaben. Die spanischen und französischen Ausgaben sind in Vorbereitung. Sobald eine Ausgabe erhältlich ist, findest du hier den Link zu Amazon.",
+    "pending": "",
     "look": "Blick ins Buch",
     "page": "Seite",
     "close": "Schließen",
@@ -289,7 +292,8 @@
     "audienceTitle": "Ein Rätsel zum gemeinsamen Lösen",
     "audienceBody": "Zum Vorlesen oder für Kinder, die gerade anfangen, selbst zu lesen. Sie können nach Spuren suchen und mitraten, wie es weitergeht. Eine Seite aus Tapos Notizbuch verrät Wissenswertes über den echten Vogel, der die Geschichte inspiriert hat.",
     "authorTitle": "Über die Autorin",
-    "authorBio": "Linette Florin ist Mutter von vier Kindern und liebt Musik, das Meer, den Wald und das gemeinsame Lesen mit ihren Kindern. Sie schreibt Geschichten, die Kinder für Bücher begeistern."
+    "authorBio": "Linette Florin ist Mutter von vier Kindern und überzeugt, dass die schönsten Abenteuer mit einem guten Buch und einer neugierigen Frage beginnen. Sie spielt Klavier und singt und liebt lange Spaziergänge am Meer und im Wald und Reisen mit ihrer Familie. Einige von Tapos Spuren hat sie zum ersten Mal auf genau diesen Spaziergängen entdeckt. Für ihre Kinder erfindet sie ständig neue Spiele, Rätsel und Geschichten, und Lesen gehört in ihrer Familie einfach dazu: allein, gemeinsam vorgelesen und am liebsten mit Geschichten, bei denen abends alle fragen: „Und was passiert dann?“ Sie schreibt Geschichten, bei denen Kinder von selbst weiterblättern wollen, denn ihr größter Wunsch ist, dass Kinder das Lesen als pure Freude entdecken. „Tapo, der Tierdetektiv“ ist ihre erste Bilderbuchreihe.",
+    "authorPortraitAlt": "Illustriertes Porträt von Linette Florin"
   },
   "fr": {
     "language": "Langue",
@@ -310,7 +314,7 @@
     "topic4": "Guides pratiques",
     "topic4Body": "Un problème du quotidien par livre, avec des étapes faciles à suivre.",
     "formats": "Formats de lecture",
-    "formatsBody": "Nous préparons le premier livre de Tapo en édition Kindle et en version brochée. Des recueils reliés sont envisagés pour la suite.",
+    "formatsBody": "Le premier livre de Tapo est disponible en e-book Kindle et en livre broché, en anglais, allemand, espagnol et français. Un recueil relié des premières histoires de Tapo est prévu.",
     "aboutTitle": "À propos d’UFlow Skills",
     "aboutBody": "Nous sommes une marque éditoriale indépendante. Sous le nom UFlow Press, nous créons des histoires illustrées et des livres pratiques pour le quotidien.",
     "contactTitle": "Contactez-nous",
@@ -323,9 +327,9 @@
     "bookOne": "Premier livre",
     "sample": "Lire un extrait",
     "bookTwo": "Tapo et le mystère du rose disparu",
-    "nextBody": "Dans le deuxième livre, une nouvelle énigme mène Tapo à un flamant rose. Le livre est en préparation.",
+    "nextBody": "Dans le deuxième livre, Tapo aide un petit poussin gris et son papa à résoudre le mystère du rose disparu. Le livre est en préparation.",
     "buyTitle": "Éditions sur Amazon",
-    "pending": "Amazon KDP examine les éditions anglaises et allemandes, en broché et sur Kindle. Les éditions espagnoles et françaises sont en préparation. Les liens Amazon seront ajoutés dès que les éditions seront disponibles.",
+    "pending": "",
     "look": "Feuilleter le livre",
     "page": "Page",
     "close": "Fermer",
@@ -362,6 +366,7 @@
     "audienceTitle": "Une énigme à résoudre ensemble",
     "audienceBody": "À lire à voix haute en famille ou à découvrir seul quand on commence à lire. Les enfants peuvent chercher les indices et deviner la suite. Une page du carnet de Tapo leur fait découvrir le véritable oiseau qui a inspiré l’histoire.",
     "authorTitle": "À propos de l’autrice",
-    "authorBio": "Linette Florin est mère de quatre enfants. Elle aime la musique, la mer, la forêt et lire avec ses enfants. Elle écrit des histoires qui donnent aux enfants le goût des livres."
+    "authorBio": "Linette Florin est mère de quatre enfants et elle est convaincue que les plus belles aventures commencent par un bon livre et une question curieuse. Elle joue du piano et chante, et elle aime les longues promenades au bord de la mer et en forêt ainsi que les voyages en famille. Certains indices de Tapo ont d'ailleurs été repérés pour la première fois au cours de ces promenades. Pour ses enfants, elle invente sans cesse des jeux, des énigmes et des histoires, et chez elle la lecture est un vrai rituel familial : des livres pour elle seule, des livres lus à voix haute et des histoires qui, au moment du coucher, font demander : « Et après, qu'est-ce qui se passe ? » Elle écrit des histoires qui donnent aux enfants l'envie de tourner les pages tout seuls, car son plus grand souhait est qu'ils découvrent la lecture comme une pure joie. « Tapo, détective des animaux » est sa première série d'albums illustrés.",
+    "authorPortraitAlt": "Portrait illustré de Linette Florin"
   }
 }

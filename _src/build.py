@@ -104,9 +104,9 @@ def bookpage(l,t,editions):
         img=f"/art/page-{n}-{l}.webp"
         cards.append(f'''<article class="sample-page"><a class="page-image" href="{img}" data-preview="{n}" aria-label="{ENLARGE[l]} {n}"><img width="920" height="1150" src="{img}" loading="lazy" alt="{t[key]}"><span aria-hidden="true">⤢</span></a>
 <div class="page-label">{t['page']} {n}</div><details class="transcript"><summary>{READ_TEXT[l]}</summary><p>{escape(EXCERPTS[l][n-2])}</p></details></article>''')
-    sales="".join(f'''<div class="edition"><div><b>{LANGS[e['lang']]} · {t[e['format']]}</b><a class="textlink" href="{e['url']}">{t['purchase']} {ICON}</a></div><a href="{e['qr']}" download="Tapo-{e['lang']}-{e['format']}-QR.svg"><img src="{e['qr']}" width="112" height="112" alt="{t['qr']} · {LANGS[e['lang']]} · {t[e['format']]}"></a></div>''' for e in editions)
-    if not sales:
-        sales=f'<p>{t["pending"]}</p>'
+    sales="".join(f'''<div class="edition"><div><b>{LANGS[e['lang']]} · {t[e['format']]}</b><a class="textlink" href="{e['url']}" aria-label="{t['purchase']} · {escape(LANGS[e['lang']])} · {t[e['format']]}">{t['purchase']} {ICON}</a></div><a href="{e['qr']}" download="Tapo-{e['lang']}-{e['format']}-QR.svg"><img src="{e['qr']}" width="112" height="112" alt="{t['qr']} · {LANGS[e['lang']]} · {t[e['format']]}"></a></div>''' for e in sorted(editions, key=lambda e: e['lang'] != l))
+    if t["pending"]:
+        sales+=f'<p class="fine">{t["pending"]}</p>'
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
@@ -115,7 +115,7 @@ def bookpage(l,t,editions):
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
 <section class="wrap infogrid">
 <article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
-<article id="author"><h2>{t['authorTitle']}</h2><p>{t['authorBio']}</p></article>
+<article id="author"><h2>{t['authorTitle']}</h2><div class="author-profile"><img class="author-portrait" src="/art/linette-florin-portrait.webp" width="640" height="640" loading="lazy" decoding="async" alt="{t['authorPortraitAlt']}"><p>{t['authorBio']}</p></div></article>
 </section>
 <section class="info"><div class="wrap infogrid"><article id="editions"><h2>{t['buyTitle']}</h2>{sales}</article><article id="next-book"><h2>{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"><figcaption lang="{cover_language}">{LANGS[cover_language]}</figcaption></figure><p>{t['nextBody']}</p></div></article></div></section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
