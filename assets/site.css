@@ -216,3 +216,11 @@ html:has(dialog[open]) { overflow:hidden; }
 .pinterest-link small { display:block; margin-top:.3rem; color:var(--muted); font-size:.75rem; font-weight:500; }
 .pinterest-link:hover { border-color:currentColor; text-decoration:underline; text-underline-offset:.18em; }
 @media (max-width:640px) { .tapo-activities-card { grid-template-columns:minmax(0,1fr); } .pinterest-link { justify-self:start; } }
+
+.book-information { grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr); }
+.author-bio { min-width:0; }
+.author-bio p + p { margin-top:.75rem; }
+.parents-author-section { padding-block:0 clamp(32px,5vw,68px); }
+.parents-author-section .author-profile { max-width:860px; }
+.parents-author-section .author-bio p { line-height:1.65; }
+@media (max-width:780px) { .book-information { grid-template-columns:1fr; } }
