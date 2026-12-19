@@ -80,9 +80,10 @@
     "parentsMethod": "The UNSPIN Method",
     "parentsMissions": "50 discovery missions for curious kids",
     "parentsExperiment": "A 30-day family experiment",
-    "parentsSoon": "Coming soon to Amazon",
+    "parentsAvailable": "Now available on Amazon",
     "parentsBack": "Back to the bookshelf",
-    "tapoInstagram": "Follow Tapo on Instagram"
+    "tapoInstagram": "Follow Tapo on Instagram",
+    "linetteInstagram": "Follow Linette Florin on Instagram"
   },
   "es": {
     "language": "Idioma",
@@ -165,9 +166,10 @@
     "parentsMethod": "El método UNSPIN",
     "parentsMissions": "50 misiones de descubrimiento para niños curiosos",
     "parentsExperiment": "Un experimento de 30 días en familia",
-    "parentsSoon": "Próximamente en Amazon",
+    "parentsAvailable": "Ya disponible en Amazon",
     "parentsBack": "Volver a la estantería",
-    "tapoInstagram": "Sigue a Tapo en Instagram"
+    "tapoInstagram": "Sigue a Tapo en Instagram",
+    "linetteInstagram": "Sigue a Linette Florin en Instagram"
   },
   "lv": {
     "language": "Valoda",
@@ -250,9 +252,10 @@
     "parentsMethod": "UNSPIN metodi",
     "parentsMissions": "50 atklājumu uzdevumus zinātkāriem bērniem",
     "parentsExperiment": "30 dienu eksperimentu ģimenei",
-    "parentsSoon": "Drīzumā Amazon",
+    "parentsAvailable": "Tagad pieejama Amazon",
     "parentsBack": "Atpakaļ pie grāmatu plaukta",
-    "tapoInstagram": "Seko Tapo Instagram"
+    "tapoInstagram": "Seko Tapo Instagram",
+    "linetteInstagram": "Seko Linette Florin Instagram"
   },
   "de": {
     "language": "Sprache",
@@ -335,9 +338,10 @@
     "parentsMethod": "Die UNSPIN-Methode",
     "parentsMissions": "50 Entdeckungsaufgaben für neugierige Kinder",
     "parentsExperiment": "Ein 30-Tage-Experiment für die Familie",
-    "parentsSoon": "Demnächst bei Amazon",
+    "parentsAvailable": "Jetzt bei Amazon erhältlich",
     "parentsBack": "Zurück zum Bücherregal",
-    "tapoInstagram": "Tapo auf Instagram folgen"
+    "tapoInstagram": "Tapo auf Instagram folgen",
+    "linetteInstagram": "Linette Florin auf Instagram folgen"
   },
   "fr": {
     "language": "Langue",
@@ -420,8 +424,9 @@
     "parentsMethod": "La méthode UNSPIN",
     "parentsMissions": "50 missions de découverte pour les enfants curieux",
     "parentsExperiment": "Une expérience de 30 jours en famille",
-    "parentsSoon": "Bientôt sur Amazon",
+    "parentsAvailable": "Disponible dès maintenant sur Amazon",
     "parentsBack": "Retour à la bibliothèque",
-    "tapoInstagram": "Suivre Tapo sur Instagram"
+    "tapoInstagram": "Suivre Tapo sur Instagram",
+    "linetteInstagram": "Suivre Linette Florin sur Instagram"
   }
 }

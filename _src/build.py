@@ -1,6 +1,7 @@
 """Build the static site: python _src/build.py. To publish an Amazon edition, append
 {"lang":"en","format":"paperback","url":"https://www.amazon.com/dp/<ASIN>"}
-to editions.json using the verified product URL. QR generation requires reportlab.
+to editions.json (Tapo) or parents-editions.json (Unspinning Parenthood) using
+the verified product URL. QR generation requires reportlab.
 """
 import json
 import re
@@ -27,7 +28,7 @@ def write(path, content):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content.strip()+"\n", encoding="utf-8")
 
-def editions_with_qr(entries):
+def editions_with_qr(entries, prefix="amazon"):
     seen = set()
     for entry in entries:
         lang, fmt, url = (entry[key] for key in ("lang", "format", "url"))
@@ -45,7 +46,7 @@ def editions_with_qr(entries):
         qr.make()
         size = qr.getModuleCount()+8
         pixels = " ".join(f"M{x+4} {y+4}h1v1h-1z" for y,row in enumerate(qr.modules) for x,dark in enumerate(row) if dark)
-        entry["qr"] = f"/art/amazon-{lang}-{fmt}.svg"
+        entry["qr"] = f"/art/{prefix}-{lang}-{fmt}.svg"
         write(ROOT / entry["qr"].lstrip("/"), f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}" shape-rendering="crispEdges"><rect width="{size}" height="{size}" fill="white"/><path d="{pixels}"/></svg>')
     return entries
 
@@ -67,7 +68,7 @@ def instagram_link(account, label):
 def contact(l,t):
     optvals = ("Jautājums","Grāmatas tēmas ideja","Sadarbības piedāvājums","Cits")
     opts = "".join(f'<option value="{v}">{t[k]}</option>' for v,k in zip(optvals,("f_topic_q","f_topic_idea","f_topic_partner","f_topic_other")))
-    return f'''<section id="contact" class="contact"><div class="wrap split"><div><h2>{t['contactTitle']}</h2><p>{t['contactBody']}</p>{instagram_link('tapodetective', t['tapoInstagram'])}</div>
+    return f'''<section id="contact" class="contact"><div class="wrap split"><div><h2>{t['contactTitle']}</h2><p>{t['contactBody']}</p><div class="instagram-links">{instagram_link('tapodetective', t['tapoInstagram'])}{instagram_link('linetteflorin', t['linetteInstagram'])}</div></div>
 <form action="https://api.web3forms.com/submit" method="post" id="contact-form" data-sending="{t['f_sending']}" data-success="{t['f_success']}" data-error="{t['f_error']}">
 <input type="hidden" name="access_key" value="{escape(FORM_KEY)}"><input type="hidden" name="from_name" value="UFlow Skills"><input type="hidden" name="subject" value="UFlow Skills"><input type="hidden" name="valoda" value="{l.upper()}">
 <input class="trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" autocomplete="off">
@@ -97,24 +98,25 @@ def book_video(t):
 <video controls playsinline preload="none" width="720" height="1280" poster="/art/tapo-trailer-1.webp" aria-labelledby="story-video-title"><source src="/art/tapo-trailer-1.mp4" type="video/mp4"></video>
 </section>'''
 
-def edition_cards(l,t,editions):
+def edition_cards(l,t,editions, *, book_name="Tapo", shared_language=None):
     lv_languages = {"en":"Angļu valodā","de":"Vācu valodā","fr":"Franču valodā","es":"Spāņu valodā"}
     groups=[]
-    for code in (lv_languages if l == "lv" else (l,)):
-        label=escape(lv_languages[code]) if l == "lv" else ""
+    group_by_language = l == "lv" and shared_language is None
+    for code in (lv_languages if group_by_language else (shared_language or l,)):
+        label=escape(lv_languages[code]) if group_by_language else ""
         cards=[]
         for e in editions:
             if e['lang'] != code:
                 continue
             fmt=t[e['format']]
             context=f"{label} · {fmt}" if label else fmt
-            cards.append(f'''<div class="edition-card"><h{'4' if label else '3'}>{fmt}</h{'4' if label else '3'}><a class="button edition-buy" href="{e['url']}" aria-label="{t['purchase']} · {context}">{t['purchase']} {ICON}</a><a class="edition-qr" href="{e['qr']}" download="Tapo-{code}-{e['format']}-QR.svg" aria-label="{t['downloadQr']} · {context}"><img src="{e['qr']}" width="88" height="88" alt="" loading="lazy"><span>{t['downloadQr']}</span></a></div>''')
+            cards.append(f'''<div class="edition-card"><h{'4' if label else '3'}>{fmt}</h{'4' if label else '3'}><a class="button edition-buy" href="{e['url']}" aria-label="{t['purchase']} · {context}">{t['purchase']} {ICON}</a><a class="edition-qr" href="{e['qr']}" download="{book_name}-{code}-{e['format']}-QR.svg" aria-label="{t['downloadQr']} · {context}"><img src="{e['qr']}" width="88" height="88" alt="" loading="lazy"><span>{t['downloadQr']}</span></a></div>''')
         if cards:
             grid=f'<div class="edition-grid">{"".join(cards)}</div>'
             groups.append(f'<section class="edition-language" aria-labelledby="ed-{code}"><h3 id="ed-{code}">{label}</h3>{grid}</section>' if label else grid)
     if not groups and t["pending"]:
         return f'<p>{t["pending"]}</p>'
-    return '<div class="edition-languages">' + "".join(groups) + '</div>' if l == "lv" else "".join(groups)
+    return '<div class="edition-languages">' + "".join(groups) + '</div>' if group_by_language else "".join(groups)
 
 def bookpage(l,t,editions):
     cover_language = "de" if l == "de" else "en"
@@ -139,16 +141,18 @@ def bookpage(l,t,editions):
 <section class="wrap next-book-section" id="next-book" aria-labelledby="next-book-title"><h2 id="next-book-title">{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"></figure><p>{t['nextBody']}</p></div></section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
 
-def parentspage(l,t):
+def parentspage(l,t,editions):
+    sales = edition_cards(l,t,editions,book_name="Unspinning-Parenthood",shared_language="en")
     return f'''<section class="parents-hero"><div class="wrap parents-layout">
 <div class="parents-copy"><a class="textlink parents-back" href="{route(l)}#topics"><span aria-hidden="true">←</span> {t['parentsBack']}</a><p class="eyebrow"><span class="rule"></span>{t['topic2']}</p>
 <h1 lang="en">Unspinning Parenthood</h1><p class="parents-subtitle" lang="en">Raising Independent Children Without Losing Yourself</p>
-<p class="parents-author">{t['by']} <strong>Linette Florin</strong></p><p class="parents-tag">{t['parentsTag']}</p><p class="lead">{t['parentsDesc']}</p>
-<div class="parents-release"><strong>{t['parentsSoon']}</strong><span>{t['paperback']} · {t['kindle']}</span></div></div>
+<p class="parents-author">{t['by']} <strong>Linette Florin</strong></p>{instagram_link('linetteflorin', t['linetteInstagram'])}<p class="parents-tag">{t['parentsTag']}</p><p class="lead">{t['parentsDesc']}</p>
+<div class="parents-purchase"><a class="button" href="#editions">{t['parentsAvailable']} <span aria-hidden="true">↓</span></a></div></div>
 <figure class="parents-cover"><img src="/art/unspinning-parenthood-cover.webp" width="760" height="1150" fetchpriority="high" alt="{t['coverAlt']} «Unspinning Parenthood»"></figure></div></section>
+<section class="parents-editions editions-section" id="editions" aria-labelledby="editions-title"><div class="wrap"><h2 id="editions-title">{t['buyTitle']}</h2>{sales}</div></section>
 <section class="wrap parents-inside" aria-labelledby="parents-inside-title"><h2 id="parents-inside-title">{t['parentsInside']}</h2><ul><li>{t['parentsMethod']}</li><li>{t['parentsMissions']}</li><li>{t['parentsExperiment']}</li></ul></section>'''
 
-def html(l,book,editions):
+def html(l,book,editions,parents_editions):
     t = {k:escape(v,quote=True) for k,v in COPY[l].items()}
     href = route(l,book)
     title = (t['series']+' | ' if book else '')+'UFlow Skills'+('' if book else ' · '+t['homeTitle'])
@@ -176,16 +180,17 @@ def html(l,book,editions):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
-</head><body>{header(l,t,book)}<main id="main">{parentspage(l,t) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
+</head><body>{header(l,t,book)}<main id="main">{parentspage(l,t,parents_editions) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
 <footer><div class="wrap">{brand(route(l))}<span>© 2026 UFlow Skills</span><a href="{route(l)}#contact">{t['navContact']}</a></div></footer></body></html>'''
 
 def main():
     editions = editions_with_qr(json.loads((SRC / "editions.json").read_text(encoding="utf-8")))
+    parents_editions = editions_with_qr(json.loads((SRC / "parents-editions.json").read_text(encoding="utf-8")), prefix="amazon-unspinning-parenthood")
     links = []
     for l in LANGS:
         for book in (False, True, "parents"):
             path = route(l, book)
-            write(ROOT / path.strip("/") / "index.html", html(l, book, editions))
+            write(ROOT / path.strip("/") / "index.html", html(l, book, editions, parents_editions))
             links.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")
     write(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(links)+'\n</urlset>')
 
