@@ -118,6 +118,12 @@ def edition_cards(l,t,editions, *, book_name="Tapo", shared_language=None):
         return f'<p>{t["pending"]}</p>'
     return '<div class="edition-languages">' + "".join(groups) + '</div>' if group_by_language else "".join(groups)
 
+def pinterest_section(t):
+    return f'''<section id="activities" class="wrap tapo-activities" aria-labelledby="activities-title">
+<div class="tapo-activities-card"><div><h2 id="activities-title">{t['pinterestTitle']}</h2><p>{t['pinterestDesc']}</p></div>
+<a class="pinterest-link" href="https://www.pinterest.com/tapodetective/"><svg aria-hidden="true" focusable="false" width="30" height="30" viewBox="0 0 24 24" fill="#e60023"><path d="M12 0a12 12 0 0 0-4.373 23.173c-.06-.949-.012-2.085.237-3.157l1.544-6.53s-.383-.765-.383-1.894c0-1.774 1.028-3.1 2.308-3.1 1.088 0 1.613.817 1.613 1.796 0 1.094-.697 2.729-1.057 4.244-.3 1.267.636 2.301 1.885 2.301 2.263 0 4.002-2.386 4.002-5.826 0-3.048-2.191-5.18-5.32-5.18-3.623 0-5.752 2.718-5.752 5.528 0 1.094.422 2.268.949 2.906.104.126.12.236.088.364l-.353 1.443c-.056.233-.184.283-.424.171-1.581-.736-2.569-3.047-2.569-4.904 0-3.995 2.902-7.664 8.365-7.664 4.391 0 7.804 3.129 7.804 7.31 0 4.361-2.751 7.872-6.57 7.872-1.283 0-2.49-.667-2.903-1.454l-.789 3.007c-.285 1.099-1.056 2.476-1.572 3.315A12 12 0 1 0 12 0z"/></svg><span>{t['pinterestCta']}<small>@tapodetective</small></span>{ICON}</a></div>
+</section>'''
+
 def bookpage(l,t,editions):
     cover_language = "de" if l == "de" else "en"
     cards=[]
@@ -129,10 +135,11 @@ def bookpage(l,t,editions):
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
-<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a></div></div></div>
+<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a><a class="textlink" href="#activities">{t['pinterestQuick']}</a></div></div></div>
 {book_video(t)}
 </section>
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
+{pinterest_section(t)}
 <section class="wrap infogrid">
 <article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
 <article id="author"><h2>{t['authorTitle']}</h2><div class="author-profile"><img class="author-portrait" src="/art/linette-florin-portrait.webp" width="640" height="640" loading="lazy" decoding="async" alt="{t['authorPortraitAlt']}"><p>{t['authorBio']}</p></div>{instagram_link('tapodetective', t['tapoInstagram'])}</article>
