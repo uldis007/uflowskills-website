@@ -8,7 +8,7 @@ import re
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
-from learning import learning_route, labels as learning_labels, catalog as learning_catalog, series as learning_series
+from learning import learning_route, labels as learning_labels, catalog as learning_catalog, series as learning_series, CASE_PATH
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -62,7 +62,7 @@ def header(l, t, book):
     learning_nav = (f'<a href="{learning_route(l)}" data-learning-nav {"aria-current=page" if book in ("learning","thinking-lab") else ""}>{escape(learning_labels(l)["nav"])}</a>' if book else "")
     choices = "".join(f'<a href="{route(code,book)}" lang="{code}" hreflang="{code}" data-language="{code}"'+(' aria-current="true"' if code==l else '')+f'>{name}</a>' for code,name in LANGS.items())
     return f'''<a class="skip" href="#main">{t['skip']}</a><header><div class="wrap mast">{brand(home)}
-<nav aria-label="{t['home']}"><a href="{route(l,True)}" {'aria-current="page"' if book is True else ''}>Tapo</a><a href="{home}#topics">{t['navBooks']}</a>{learning_nav}<a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
+<nav aria-label="{t['home']}"><a href="{home}#topics">{t['navBooks']}</a><a href="{route(l,True)}" {'aria-current="page"' if book is True else ''}>Tapo</a>{learning_nav}<a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
 <details class="languages"><summary aria-label="{t['language']} · {LANGS[l]}"><span aria-hidden="true">◎</span> {l.upper()} <span aria-hidden="true">⌄</span></summary><div>{choices}</div></details></div></header>'''
 
 def instagram_link(account, label):
@@ -214,6 +214,7 @@ def main():
             path = route(l, book)
             write(ROOT / path.strip("/") / "index.html", html(l, book, editions, parents_editions))
             links.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")
+    links.append(f"  <url><loc>{ORIGIN}{CASE_PATH}</loc></url>")
     write(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(links)+'\n</urlset>')
 
 if __name__ == "__main__":

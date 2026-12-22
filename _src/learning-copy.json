@@ -13,7 +13,8 @@
     "formatTitle": "How an adventure works",
     "format": [["Explore the mystery", "A short story sets up a question to investigate."], ["Think like a detective", "Interactive challenges invite your child to examine evidence and make choices."], ["Talk and reflect", "A separate parent guide and printable activities help you continue the adventure away from the screen."]],
     "firstAdventure": "Your first adventure",
-    "caseStatus": "Coming soon · In English",
+    "caseLanguage": "Adventure in English",
+    "caseAction": "Try a free adventure",
     "imageAlt": "Tapo, the young tapir detective, explores a colourful garden."
   },
   "lv": {
@@ -30,7 +31,8 @@
     "formatTitle": "Kā norit piedzīvojums",
     "format": [["Iepazīsti noslēpumu", "Īss stāsts iepazīstina ar izpētāmo jautājumu."], ["Domā kā detektīvs", "Interaktīvi uzdevumi aicina bērnu pētīt pierādījumus un izdarīt izvēles."], ["Pārrunājiet atklāto", "Atsevišķs ceļvedis vecākiem un izdrukājami uzdevumi palīdz turpināt piedzīvojumu ārpus ekrāna."]],
     "firstAdventure": "Pirmais piedzīvojums",
-    "caseStatus": "Drīzumā angļu valodā",
+    "caseLanguage": "Piedzīvojums angļu valodā",
+    "caseAction": "Izmēģini bezmaksas piedzīvojumu",
     "imageAlt": "Mazais tapīrs detektīvs Tapo pēta krāsainu dārzu."
   },
   "de": {
@@ -47,7 +49,8 @@
     "formatTitle": "So läuft ein Abenteuer ab",
     "format": [["Das Rätsel entdecken", "Eine kurze Geschichte stellt die Frage, der ihr nachgehen könnt."], ["Wie ein Detektiv denken", "Interaktive Aufgaben laden dein Kind ein, Hinweise zu prüfen und Entscheidungen zu treffen."], ["Darüber sprechen", "Ein separater Elternleitfaden und Druckvorlagen helfen, das Abenteuer fernab vom Bildschirm fortzusetzen."]],
     "firstAdventure": "Das erste Abenteuer",
-    "caseStatus": "Demnächst auf Englisch",
+    "caseLanguage": "Abenteuer auf Englisch",
+    "caseAction": "Ein kostenloses Abenteuer ausprobieren",
     "imageAlt": "Tapo, der junge Tapir-Detektiv, erkundet einen bunten Garten."
   },
   "fr": {
@@ -64,7 +67,8 @@
     "formatTitle": "Comment se déroule une aventure",
     "format": [["Découvrir le mystère", "Une courte histoire présente une question à explorer."], ["Penser comme un détective", "Des défis interactifs invitent ton enfant à examiner des indices et à faire des choix."], ["Échanger et réfléchir", "Un guide pour les parents et des activités à imprimer permettent de prolonger l’aventure hors écran."]],
     "firstAdventure": "La première aventure",
-    "caseStatus": "Bientôt en anglais",
+    "caseLanguage": "Aventure en anglais",
+    "caseAction": "Essayer une aventure gratuite",
     "imageAlt": "Tapo, le jeune détective tapir, explore un jardin coloré."
   },
   "es": {
@@ -81,7 +85,8 @@
     "formatTitle": "Cómo funciona una aventura",
     "format": [["Explorar el misterio", "Una historia breve plantea una pregunta que investigar."], ["Pensar como un detective", "Los retos interactivos invitan a tu hijo a examinar pistas y tomar decisiones."], ["Conversar y reflexionar", "Una guía para familias y actividades imprimibles permiten continuar la aventura lejos de la pantalla."]],
     "firstAdventure": "La primera aventura",
-    "caseStatus": "Próximamente en inglés",
+    "caseLanguage": "Aventura en inglés",
+    "caseAction": "Prueba una aventura gratis",
     "imageAlt": "Tapo, el joven tapir detective, explora un jardín lleno de color."
   }
 }

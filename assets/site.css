@@ -251,3 +251,5 @@ html:has(dialog[open]) { overflow:hidden; }
 @media(max-width:900px) { .mast { flex-wrap:wrap; justify-content:space-between; gap:0; padding-top:.7rem; } .mast .brand { order:1; } .languages { order:2; } header nav { order:3; width:100%; gap:clamp(12px,3vw,28px); flex-wrap:wrap; margin:.25rem 0 0; } }
 @media(max-width:700px) { .learning-feature,.learning-series-grid { grid-template-columns:1fr; } .learning-feature>img { min-height:0; height:auto; aspect-ratio:1.5; } .learning-series-grid>img { aspect-ratio:1.5; } .learning-skills,.learning-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:420px) { .learning-skills,.learning-steps { grid-template-columns:1fr; } }
+
+.learning-case .button { margin-top:1rem; }
