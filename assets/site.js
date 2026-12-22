@@ -13,7 +13,13 @@
     link.textContent = learningLabel[language] || learningLabel.en;
     link.dataset.learningNav = "";
     const books = navigation.querySelector('a[href$="#topics"]');
-    if (books) books.after(link); else navigation.append(link);
+    const tapo = navigation.querySelector('a[href$="/tapo/"]');
+    if (books && tapo) {
+      tapo.before(books);
+      tapo.after(link);
+    } else {
+      navigation.append(link);
+    }
   }
   const preferenceKey = "uflow-lang";
   const forced = new URLSearchParams(location.search).get("lang");

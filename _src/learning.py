@@ -6,6 +6,7 @@ from pathlib import Path
 LEARNING = json.loads((Path(__file__).parent / "learning-copy.json").read_text(encoding="utf-8"))
 SERIES = "Tapo’s Thinking Lab"
 CASE_TITLE = "The Empty Bird Feeder"
+CASE_PATH = "/learning/tapos-thinking-lab/case-001/"
 ILLUSTRATION = "/art/tapo-garden.webp"
 
 def learning_route(lang, page="learning"):
@@ -41,4 +42,4 @@ def series(lang):
 <section class="wrap learning-section"><h2>{esc(t["skillsTitle"])}</h2>{list_cards(t["skills"],"learning-skills")}</section>
 <section class="info learning-format"><div class="wrap learning-section"><h2>{esc(t["formatTitle"])}</h2>{list_cards(t["format"],"learning-steps")}</div></section>
 <section class="wrap learning-section"><h2>{esc(t["firstAdventure"])}</h2>
-<article class="learning-case"><p class="eyebrow">{esc(t["caseStatus"])}</p><h3 lang="en">{CASE_TITLE}</h3></article></section>'''
+<article class="learning-case"><h3 lang="en">{CASE_TITLE}</h3><p class="eyebrow">{esc(t["caseLanguage"])}</p><a class="button" href="{CASE_PATH}" hreflang="en">{esc(t["caseAction"])} <span aria-hidden="true">→</span></a></article></section>'''
