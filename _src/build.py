@@ -8,6 +8,7 @@ import re
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
+from learning import learning_route, labels as learning_labels, catalog as learning_catalog, series as learning_series
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -22,6 +23,8 @@ EDITION_HOSTS = {"www.amazon."+suffix for suffix in ("com","co.uk","de","fr","es
 ICON = '<span class="arrow" aria-hidden="true">↗</span>'
 
 def route(lang, book=False):
+    if book in ("learning", "thinking-lab"):
+        return learning_route(lang, book)
     return "/" + ("" if lang == "en" else lang + "/") + ("parents/" if book == "parents" else "tapo/" if book else "")
 
 def write(path, content):
@@ -55,9 +58,11 @@ def brand(home):
 
 def header(l, t, book):
     home = route(l)
+    # Home pages have unchanged contact form markup; shared site.js adds the localized nav link there.
+    learning_nav = (f'<a href="{learning_route(l)}" data-learning-nav {"aria-current=page" if book in ("learning","thinking-lab") else ""}>{escape(learning_labels(l)["nav"])}</a>' if book else "")
     choices = "".join(f'<a href="{route(code,book)}" lang="{code}" hreflang="{code}" data-language="{code}"'+(' aria-current="true"' if code==l else '')+f'>{name}</a>' for code,name in LANGS.items())
     return f'''<a class="skip" href="#main">{t['skip']}</a><header><div class="wrap mast">{brand(home)}
-<nav aria-label="{t['home']}"><a href="{route(l,True)}" {'aria-current="page"' if book is True else ''}>Tapo</a><a href="{home}#topics">{t['navBooks']}</a><a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
+<nav aria-label="{t['home']}"><a href="{route(l,True)}" {'aria-current="page"' if book is True else ''}>Tapo</a><a href="{home}#topics">{t['navBooks']}</a>{learning_nav}<a href="{home}#about">{t['navAbout']}</a><a href="{home}#contact">{t['navContact']}</a></nav>
 <details class="languages"><summary aria-label="{t['language']} · {LANGS[l]}"><span aria-hidden="true">◎</span> {l.upper()} <span aria-hidden="true">⌄</span></summary><div>{choices}</div></details></div></header>'''
 
 def instagram_link(account, label):
@@ -174,12 +179,17 @@ def html(l,book,editions,parents_editions):
         title = 'Unspinning Parenthood | UFlow Skills'
         desc = t['parentsDesc']
         image = '/art/unspinning-parenthood-cover.webp'
+    if book in ("learning","thinking-lab"):
+        lt = learning_labels(l)
+        title = ('Tapo’s Thinking Lab' if book == "thinking-lab" else lt["catalogTitle"]) + ' | UFlow Skills'
+        desc = escape(lt["seriesIntro"] if book == "thinking-lab" else lt["catalogIntro"],quote=True)
+        image = '/art/tapo-garden.webp'
     publisher = {"@type":"Organization","@id":ORIGIN+"/#organization","name":"UFlow Skills","url":ORIGIN+"/","logo":ORIGIN+"/logo-512.png"}
     website = {"@type":"WebSite","@id":ORIGIN+"/#website","url":ORIGIN+"/","name":"UFlow Skills","inLanguage":list(LANGS),"publisher":{"@id":publisher["@id"]}}
     graph = [publisher, website]
     if book == 'parents':
         graph.append({'@type':'Book','name':'Unspinning Parenthood','inLanguage':'en','url':ORIGIN+href,'image':ORIGIN+image,'author':{'@type':'Person','name':'Linette Florin'},'publisher':{'@id':publisher['@id']}})
-    elif book:
+    elif book is True:
         graph.append({"@type":"Book","name":COPY[l]["bookTitle"],"inLanguage":l,"url":ORIGIN+href,"image":ORIGIN+image,"author":{"@type":"Person","name":"Linette Florin"},"isPartOf":{"@type":"BookSeries","name":COPY[l]["series"]},"publisher":{"@id":publisher["@id"]}})
     structured = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace("<","\\u003c")
     alternate = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{route(code,book)}">' for code in LANGS)
@@ -192,7 +202,7 @@ def html(l,book,editions,parents_editions):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
-</head><body>{header(l,t,book)}<main id="main">{parentspage(l,t,parents_editions) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
+</head><body>{header(l,t,book)}<main id="main">{learning_catalog(l) if book == 'learning' else learning_series(l) if book == 'thinking-lab' else parentspage(l,t,parents_editions) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
 <footer><div class="wrap">{brand(route(l))}<span>© 2026 UFlow Skills</span><a href="{route(l)}#contact">{t['navContact']}</a></div></footer></body></html>'''
 
 def main():
@@ -200,7 +210,7 @@ def main():
     parents_editions = editions_with_qr(json.loads((SRC / "parents-editions.json").read_text(encoding="utf-8")), prefix="amazon-unspinning-parenthood")
     links = []
     for l in LANGS:
-        for book in (False, True, "parents"):
+        for book in (False, True, "parents", "learning", "thinking-lab"):
             path = route(l, book)
             write(ROOT / path.strip("/") / "index.html", html(l, book, editions, parents_editions))
             links.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")

@@ -2,6 +2,19 @@
   const languageMenu = document.querySelector(".languages");
   const languageLinks = Array.from(languageMenu.querySelectorAll("a[data-language]"));
   const language = document.documentElement.lang;
+  // Home pages keep their existing form HTML unchanged. Add the same localized
+  // Learning entry that is already rendered in every book and learning page.
+  const navigation = document.querySelector("header nav");
+  const learningLabel = {en:"Learning",lv:"Mācības",de:"Lernen",fr:"Apprendre",es:"Aprender"};
+  if (navigation && !navigation.querySelector("[data-learning-nav]")) {
+    const link = document.createElement("a");
+    const prefix = language === "en" ? "" : "/" + language;
+    link.href = prefix + "/learning/";
+    link.textContent = learningLabel[language] || learningLabel.en;
+    link.dataset.learningNav = "";
+    const books = navigation.querySelector('a[href$="#topics"]');
+    if (books) books.after(link); else navigation.append(link);
+  }
   const preferenceKey = "uflow-lang";
   const forced = new URLSearchParams(location.search).get("lang");
   function saveLanguage(code) {
