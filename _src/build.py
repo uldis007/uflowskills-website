@@ -8,7 +8,7 @@ import re
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
-from learning import learning_route, labels as learning_labels, catalog as learning_catalog, series as learning_series, CASE_PATH
+from learning import learning_route, labels as learning_labels, catalog as learning_catalog, series as learning_series, game_link, CASE_PATH
 
 SRC = Path(__file__).resolve().parent
 ROOT = SRC.parent
@@ -144,7 +144,7 @@ def bookpage(l,t,editions):
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span>{t['series']}</p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
-<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a><a class="textlink" href="#activities">{t['pinterestQuick']}</a></div></div></div>
+<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a><a class="textlink" href="#activities">{t['pinterestQuick']}</a></div><div class="tapo-game-link">{game_link(l)}</div></div></div>
 {book_video(t)}
 </section>
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
@@ -202,7 +202,7 @@ def html(l,book,editions,parents_editions):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{structured}</script>
 <link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script>
-</head><body>{header(l,t,book)}<main id="main">{learning_catalog(l) if book == 'learning' else learning_series(l) if book == 'thinking-lab' else parentspage(l,t,parents_editions) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
+</head><body>{header(l,t,book)}<main id="main">{learning_catalog(l, tapo_url=route(l, True)) if book == 'learning' else learning_series(l) if book == 'thinking-lab' else parentspage(l,t,parents_editions) if book == 'parents' else bookpage(l,t,editions) if book else homepage(l,t)}</main>
 <footer><div class="wrap">{brand(route(l))}<span>© 2026 UFlow Skills</span><a href="{route(l)}#contact">{t['navContact']}</a></div></footer></body></html>'''
 
 def main():
