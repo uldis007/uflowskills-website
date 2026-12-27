@@ -23,8 +23,9 @@ EDITION_HOSTS = {"www.amazon."+suffix for suffix in ("com","co.uk","de","fr","es
 PINTEREST = "https://www.pinterest.com/tapodetective/"
 BRUNO_SITE = "https://brunodoran.com/"
 BRUNO_ACCOUNTS = {"Facebook":"https://www.facebook.com/brunodoranbooks", "Instagram":"https://www.instagram.com/brunodoranbooks/", "Threads":"https://www.threads.com/@brunodoranbooks"}
-# Printed or shared addresses: never change /tapo/, /parents/ or /learning/.
-PATHS = {False:"", "children":"children/", True:"tapo/", "parents":"parents/", "bruno":"grown-family/", "authors":"authors/", "about":"about/"}
+# Shared addresses: never change /parents/ or /learning/.
+# /tapo/ is printed in the first Tapo book. It must always work; it forwards to /children/.
+PATHS = {False:"", "children":"children/", True:"children/missing-blue-things/", "parents":"parents/", "bruno":"grown-family/", "authors":"authors/", "about":"about/"}
 CHILDREN_PAGES = ("children", True, "learning", "thinking-lab")
 SHEETS = (("garden-maze","sheetMaze",480,680), ("crumbs","sheetCrumbs",480,720), ("sock","sheetSock",480,720), ("mission-12","sheetMission",480,600))
 # There is no Latvian edition, so Latvian pages offer every other language.
@@ -318,6 +319,17 @@ def html(l,book,editions,parents_editions,bruno_editions):
 </head><body>{header(l,t,book)}<main id="main">{content}</main>
 {footer(l,t,book)}</body></html>'''
 
+def tapo_forward(l):
+    """Page for the printed /tapo/ address. Old links to a section go on to the book page."""
+    t = {k:escape(v,quote=True) for k,v in COPY[l].items()}
+    children, book = route(l,"children"), route(l,True)
+    return f'''<!doctype html>
+<html lang="{l}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{t['series']} | UFlow Skills</title><link rel="canonical" href="{ORIGIN}{children}"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>location.replace((/^#(sample|trailers|activities|author|editions|next-book)$/.test(location.hash)?"{book}":"{children}")+location.search+location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url={children}"></noscript>
+<link rel="stylesheet" href="/assets/site.css?v=3"></head><body><main class="wrap block"><p><a class="textlink" href="{children}">{t['series']}</a></p></main></body></html>'''
+
 def main():
     editions = editions_with_qr(json.loads((SRC / "editions.json").read_text(encoding="utf-8")))
     parents_editions = editions_with_qr(json.loads((SRC / "parents-editions.json").read_text(encoding="utf-8")), prefix="amazon-unspinning-parenthood")
@@ -328,6 +340,7 @@ def main():
             path = route(l, book)
             write(ROOT / path.strip("/") / "index.html", html(l, book, editions, parents_editions, bruno_editions))
             links.append(f"  <url><loc>{ORIGIN}{path}</loc></url>")
+        write(ROOT / route(l).strip("/") / "tapo" / "index.html", tapo_forward(l))
     links.append(f"  <url><loc>{ORIGIN}{CASE_PATH}</loc></url>")
     write(ROOT / "sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+"\n".join(links)+'\n</urlset>')
 
