@@ -113,8 +113,7 @@
     "footerAbout": "About and contact",
     "brunoBooks": "Bruno’s books",
     "opensPinterest": "Opens Pinterest",
-    "doorGrownBook": "See the book",
-    "shelfBook": "Look inside and buy"
+    "doorGrownBook": "See the book"
   },
   "es": {
     "language": "Idioma",
@@ -230,8 +229,7 @@
     "footerAbout": "Nosotros y contacto",
     "brunoBooks": "Los libros de Bruno",
     "opensPinterest": "Abre Pinterest",
-    "doorGrownBook": "Ver el libro",
-    "shelfBook": "Hojear y comprar"
+    "doorGrownBook": "Ver el libro"
   },
   "lv": {
     "language": "Valoda",
@@ -347,8 +345,7 @@
     "footerAbout": "Par mums un saziņa",
     "brunoBooks": "Bruno grāmatas",
     "opensPinterest": "Atver Pinterest",
-    "doorGrownBook": "Skatīt grāmatu",
-    "shelfBook": "Ieskaties un pērc"
+    "doorGrownBook": "Skatīt grāmatu"
   },
   "de": {
     "language": "Sprache",
@@ -464,8 +461,7 @@
     "footerAbout": "Über uns und Kontakt",
     "brunoBooks": "Brunos Bücher",
     "opensPinterest": "Öffnet Pinterest",
-    "doorGrownBook": "Zum Buch",
-    "shelfBook": "Reinlesen und kaufen"
+    "doorGrownBook": "Zum Buch"
   },
   "fr": {
     "language": "Langue",
@@ -581,7 +577,6 @@
     "footerAbout": "À propos et contact",
     "brunoBooks": "Les livres de Bruno",
     "opensPinterest": "Ouvre Pinterest",
-    "doorGrownBook": "Voir le livre",
-    "shelfBook": "Feuilleter et acheter"
+    "doorGrownBook": "Voir le livre"
   }
 }

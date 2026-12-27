@@ -27,6 +27,8 @@ BRUNO_ACCOUNTS = {"Facebook":"https://www.facebook.com/brunodoranbooks", "Instag
 PATHS = {False:"", "children":"children/", True:"tapo/", "parents":"parents/", "bruno":"grown-family/", "authors":"authors/", "about":"about/"}
 CHILDREN_PAGES = ("children", True, "learning", "thinking-lab")
 SHEETS = (("garden-maze","sheetMaze",480,680), ("crumbs","sheetCrumbs",480,720), ("sock","sheetSock",480,720), ("mission-12","sheetMission",480,600))
+# There is no Latvian edition, so Latvian pages offer every other language.
+LV_EDITIONS = {"en":"Angļu valodā","de":"Vācu valodā","fr":"Franču valodā","es":"Spāņu valodā"}
 ICON = '<span class="arrow" aria-hidden="true">↗</span>'
 
 def route(lang, book=False):
@@ -101,15 +103,16 @@ def aboutpage(l,t):
 <label>{t['f_topic']}<select name="tema">{opts}</select></label><label>{t['f_message']}<textarea name="message" rows="4" required maxlength="3000" placeholder="{t['f_message_ph']}"></textarea></label>
 <p class="fine">{t['f_privacy']}</p><button class="button">{t['f_send']} {ICON}</button><p class="form-status" role="status" aria-live="polite"></p></form></div></section>'''
 
-def homepage(l,t):
+def homepage(l,t,bruno_editions):
     doors = "".join(f'''<a class="door shelf-{color}" href="{route(l,page)}"><img src="{cover}" alt="" width="{w}" height="{h}"><div><h2>{t[title]}</h2><p>{t[body]}</p></div><span class="door-action">{t[action]}</span></a>'''
         for color,page,cover,w,h,title,body,action in (
             ("sun","children",f"/art/cover-{l}.webp",660,825,"navChildren","doorChildren","shelfTapo"),
             ("red","parents","/art/unspinning-parenthood-cover.webp",760,1150,"navParents","doorParents","doorParentsGo"),
             ("navy","bruno","/art/close-at-any-distance-cover.webp",760,1216,"brunoTopic","doorGrown","doorGrownGo")))
+    see_book = f'''<a class="button ghost" href="{route(l,"bruno")}">{t['doorGrownBook']}</a>'''
     # The newest book: change the cover, title and text here after each launch.
     return f'''<section class="wrap block" id="topics"><h1>{t['homeTitle']}</h1><p class="lead">{t['homeLead']}</p><div class="doors">{doors}</div></section>
-<section class="band"><div class="wrap block newest"><img class="book-cover" src="/art/close-at-any-distance-cover.webp" alt="{t['coverAlt']} «Close at Any Distance»" width="760" height="1216" loading="lazy" decoding="async"><div><p class="tag">{t['newest']}</p><h2 lang="en">Close at Any Distance</h2><p class="lead">{t['brunoDesc']}</p>{book_language(t)}<a class="button" href="{route(l,"bruno")}">{t['doorGrownBook']}</a></div></div></section>
+<section class="band"><div class="wrap block newest"><img class="book-cover" src="/art/close-at-any-distance-cover.webp" alt="{t['coverAlt']} «Close at Any Distance»" width="760" height="1216" loading="lazy" decoding="async"><div><p class="tag">{t['newest']}</p><h2 lang="en">Close at Any Distance</h2><p class="lead">{t['brunoDesc']}</p>{book_language(t)}{buy_buttons(t,bruno_editions,see_book)}</div></div></section>
 <section class="wrap block">{club(l,t)}</section>
 <section class="band"><div class="wrap block"><h2>{t['authorsTitle']}</h2>{author_cards(l,t)}</div></section>'''
 
@@ -137,11 +140,14 @@ def author_cards(l,t):
 def authorspage(l,t):
     return f'''<section class="wrap block"><h1>{t['navAuthors']}</h1>{author_cards(l,t)}</section>'''
 
-def childrenpage(l,t):
+def childrenpage(l,t,editions):
+    club_link = f'''<a class="button ghost" href="#club">{t['clubTitle']}</a>'''
+    hero_links = (f'''<div class="buttons"><a class="button" href="#books">{t['booksTitle']}</a>{club_link}</div>''' if l == "lv"
+        else buy_buttons(t,[e for e in editions if e['lang'] == l],club_link))
     cover_language = "de" if l == "de" else "en"
-    return f'''<section class="shelf-sun"><div class="wrap block shelf-hero"><div><h1>{t['series']}</h1><p class="lead">{t['childrenLead']}</p><div class="buttons"><a class="button" href="#books">{t['booksTitle']}</a><a class="button ghost" href="#club">{t['clubTitle']}</a></div></div><img class="scene" src="/art/tapo-garden.webp" alt="{t['gardenAlt']}" width="1280" height="1096" fetchpriority="high"></div></section>
+    return f'''<section class="shelf-sun"><div class="wrap block shelf-hero"><div><h1>{t['series']}</h1><p class="lead">{t['childrenLead']}</p>{hero_links}</div><img class="scene" src="/art/tapo-garden.webp" alt="{t['gardenAlt']}" width="1280" height="1096" fetchpriority="high"></div></section>
 <section class="wrap block" id="books"><h2>{t['booksTitle']}</h2><div class="pair">
-<article class="card book-card"><img src="/art/cover-{l}.webp" width="660" height="825" alt="" loading="lazy" decoding="async"><div><h3>{t['bookTitle']}</h3><p>{t['bookOneBody']}</p><div class="buttons"><a class="button" href="{route(l,True)}">{t['shelfBook']}</a></div></div></article>
+<article class="card book-card"><img src="/art/cover-{l}.webp" width="660" height="825" alt="" loading="lazy" decoding="async"><div><h3>{t['bookTitle']}</h3><p>{t['bookOneBody']}</p>{buy_tapo(l,t,editions)}<a class="textlink" href="{route(l,True)}#sample">{t['sample']}</a></div></article>
 <article class="card book-card"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="" loading="lazy" decoding="async"><div><h3>{t['bookTwo']}</h3><p>{t['nextBody']}</p></div></article></div></section>
 <section class="band" id="club"><div class="wrap block">{club(l,t)}<article class="card follow-card"><div><h3>Tapo Instagram</h3><p>{t['tapoInstagramBody']}</p></div>{instagram_link('tapodetective', t['tapoInstagram'])}</article><p class="author">{t['by']} <a href="{route(l,"authors")}"><strong>Linette Florin</strong></a></p></div></section>'''
 
@@ -152,11 +158,10 @@ def book_video(t):
 </section>'''
 
 def edition_cards(l,t,editions, *, book_name="Tapo", shared_language=None):
-    lv_languages = {"en":"Angļu valodā","de":"Vācu valodā","fr":"Franču valodā","es":"Spāņu valodā"}
     groups=[]
     group_by_language = l == "lv" and shared_language is None
-    for code in (lv_languages if group_by_language else (shared_language or l,)):
-        label=escape(lv_languages[code]) if group_by_language else ""
+    for code in (LV_EDITIONS if group_by_language else (shared_language or l,)):
+        label=escape(LV_EDITIONS[code]) if group_by_language else ""
         cards=[]
         for e in editions:
             if e['lang'] != code:
@@ -174,11 +179,21 @@ def edition_cards(l,t,editions, *, book_name="Tapo", shared_language=None):
 def activities_section(l,t):
     return f'''<section id="activities" class="wrap block" aria-labelledby="activities-title"><h2 id="activities-title">{t['clubTitle']}</h2>{sheets_card(t)}</section>'''
 
-def buy_buttons(t, editions):
-    """Direct Amazon buttons for the shelf hero; QR codes follow in the editions section."""
+def buy_links(t, editions, context=""):
+    # Compact language rows show just "Kindle"; the full name stays in the label.
+    text = lambda fmt: "Kindle" if context and fmt == "kindle" else t[fmt]
     order = ("paperback","hardcover","kindle")
-    links = "".join(f'''<a class="button" href="{e['url']}" aria-label="{t['purchase']} · {t[e['format']]}">{t[e['format']]}</a>''' for e in sorted(editions, key=lambda e: order.index(e['format'])))
-    return f'''<p class="tag">{t['purchase']}</p><div class="buttons">{links}</div>'''
+    return "".join(f'''<a class="button" href="{e['url']}" aria-label="{t['purchase']} · {context}{t[e['format']]}">{text(e['format'])}</a>''' for e in sorted(editions, key=lambda e: order.index(e['format'])))
+
+def buy_buttons(t, editions, extra=""):
+    """Direct Amazon buttons, one per format. QR codes stay in the editions section."""
+    return f'''<p class="tag">{t['purchase']}</p><div class="buttons">{buy_links(t,editions)}{extra}</div>'''
+
+def buy_tapo(l, t, editions):
+    if l != "lv":
+        return buy_buttons(t, [e for e in editions if e['lang'] == l])
+    rows = "".join(f'''<li><span>{name}</span><div class="buttons">{buy_links(t,[e for e in editions if e['lang'] == code],name+" · ")}</div></li>''' for code,name in LV_EDITIONS.items())
+    return f'''<p class="tag">{t['purchase']}</p><ul class="buy-languages">{rows}</ul>'''
 
 def author_profile(t, bio_key, portrait="linette-florin-portrait", alt_key="authorPortraitAlt"):
     paragraphs = "".join(f"<p>{paragraph}</p>" for paragraph in t[bio_key].split("\n\n"))
@@ -195,7 +210,7 @@ def bookpage(l,t,editions):
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span><a class="quiet" href="{route(l,"children")}">{t['series']}</a></p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
-<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p><div class="actions"><a class="button" href="#sample">{t['sample']} <span aria-hidden="true">↓</span></a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#editions">{t['buyTitle']}</a><a class="textlink" href="#activities">{t['pinterestQuick']}</a></div><div class="tapo-game-link">{game_link(l)}</div></div></div>
+<p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p>{buy_tapo(l,t,editions)}<div class="actions"><a class="textlink" href="#sample">{t['sample']}</a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#activities">{t['pinterestQuick']}</a></div><div class="tapo-game-link">{game_link(l)}</div></div></div>
 {book_video(t)}
 </section>
 <section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
@@ -272,8 +287,8 @@ def html(l,book,editions,parents_editions,bruno_editions):
     structured = json.dumps({"@context":"https://schema.org","@graph":graph},ensure_ascii=False).replace("<","\\u003c")
     alternate = "\n".join(f'<link rel="alternate" hreflang="{code}" href="{ORIGIN}{route(code,book)}">' for code in LANGS)
     content = {
-        False: lambda: homepage(l,t),
-        "children": lambda: childrenpage(l,t),
+        False: lambda: homepage(l,t,bruno_editions),
+        "children": lambda: childrenpage(l,t,editions),
         True: lambda: bookpage(l,t,editions),
         "parents": lambda: parentspage(l,t,parents_editions),
         "bruno": lambda: brunopage(l,t,bruno_editions),
