@@ -30,7 +30,7 @@ def game_link(lang, *, eager=False):
 <span class="game-tile-caption"><span class="game-tile-play"><span aria-hidden="true">▶</span> {esc(t["play"])}</span>
 <strong lang="en">{CASE_TITLE}</strong><span class="game-tile-note">{esc(t["caseLanguage"])} · {esc(t["newTab"])}</span></span></a>'''
 
-def catalog(lang, *, tapo_url):
+def catalog(lang, *, tapo_url, sheets):
     t = labels(lang)
     return f'''<section class="learning-intro wrap">
 <h1>{esc(t["catalogTitle"])}</h1>
@@ -44,7 +44,8 @@ def catalog(lang, *, tapo_url):
 </article>
 <a class="learning-book-link" href="{tapo_url}">
 <img src="/art/cover-{lang}.webp" width="660" height="825" alt="" loading="lazy" decoding="async">
-<strong>{esc(t["meetTapo"])} <span aria-hidden="true">→</span></strong></a></section>'''
+<strong>{esc(t["meetTapo"])} <span aria-hidden="true">→</span></strong></a></section>
+<section class="band"><div class="wrap block">{sheets}</div></section>'''
 
 def series(lang):
     t = labels(lang)
