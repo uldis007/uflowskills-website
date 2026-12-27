@@ -271,3 +271,10 @@ html:has(dialog[open]) { overflow:hidden; }
   .learning-skills,.learning-steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(max-width:420px) { .learning-skills,.learning-steps { grid-template-columns:1fr; } }
+
+/* Three-book shelf and the Bruno Doran page */
+.subjects.shelf-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.bruno-editions .edition-grid { grid-template-columns:repeat(3,minmax(0,1fr)); max-width:840px; }
+.book-language { margin-top:.7rem; font-weight:600; }
+@media (max-width:980px) { .subjects.shelf-cards { grid-template-columns:1fr; } }
+@media (max-width:560px) { .bruno-editions .edition-grid { grid-template-columns:1fr; max-width:300px; } }
