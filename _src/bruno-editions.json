@@ -1,0 +1,17 @@
+[
+  {
+    "lang": "en",
+    "format": "paperback",
+    "url": "https://www.amazon.com/dp/B0HXVS5NX3"
+  },
+  {
+    "lang": "en",
+    "format": "hardcover",
+    "url": "https://www.amazon.com/dp/B0HXW2JCBF"
+  },
+  {
+    "lang": "en",
+    "format": "kindle",
+    "url": "https://www.amazon.com/dp/B0HXW2737W"
+  }
+]
