@@ -71,7 +71,7 @@ def header(l, t, book):
     nav = "".join(f'<a href="{route(l,page)}"'+(' aria-current="'+('page' if page == book else 'true')+'"' if page == current else '')+f'>{t[key]}</a>'
         for page,key in (("children","navChildren"),("parents","navParents"),("bruno","brunoTopic"),("authors","navAuthors"),("about","navAbout")))
     choices = "".join(f'<a href="{route(code,book)}" lang="{code}" hreflang="{code}" data-language="{code}"'+(' aria-current="true"' if code==l else '')+f'>{name}</a>' for code,name in LANGS.items())
-    return f'''<a class="skip" href="#main">{t['skip']}</a><header><div class="wrap mast">{brand(home)}
+    return f'''<a class="skip" href="#main">{t['skip']}</a><header id="top"><div class="wrap mast">{brand(home)}
 <nav aria-label="UFlow Skills">{nav}</nav>
 <details class="languages"><summary aria-label="{t['language']} · {LANGS[l]}"><span aria-hidden="true">◎</span> {l.upper()} <span aria-hidden="true">⌄</span></summary><div>{choices}</div></details></div></header>'''
 
@@ -140,7 +140,14 @@ def author_cards(l,t):
 def authorspage(l,t):
     return f'''<section class="wrap block"><h1>{t['navAuthors']}</h1>{author_cards(l,t)}</section>'''
 
+def onward(t, *links):
+    """Links at the end of a section on long pages: where to go next, then back to the top."""
+    items = "".join(f'<a href="{target}">{label} <span aria-hidden="true">{arrow}</span></a>' for target,label,arrow in links)
+    return f'''<p class="onward">{items}<a href="#top">{t['backTop']} <span aria-hidden="true">↑</span></a></p>'''
+
 def childrenpage(l,t,editions):
+    to_club = onward(t, ("#club",t['clubTitle'],"↓"))
+    to_books = onward(t, ("#books",t['booksTitle'],"↑"))
     club_link = f'''<a class="button ghost" href="#club">{t['clubTitle']}</a>'''
     hero_links = (f'''<div class="buttons"><a class="button" href="#books">{t['booksTitle']}</a>{club_link}</div>''' if l == "lv"
         else buy_buttons(t,[e for e in editions if e['lang'] == l],club_link))
@@ -148,8 +155,8 @@ def childrenpage(l,t,editions):
     return f'''<section class="shelf-sun"><div class="wrap block shelf-hero"><div><h1>{t['series']}</h1><p class="lead">{t['childrenLead']}</p>{hero_links}</div><img class="scene" src="/art/tapo-garden.webp" alt="{t['gardenAlt']}" width="1280" height="1096" fetchpriority="high"></div></section>
 <section class="wrap block" id="books"><h2>{t['booksTitle']}</h2><div class="pair">
 <article class="card book-card"><img src="/art/cover-{l}.webp" width="660" height="825" alt="" loading="lazy" decoding="async"><div><h3>{t['bookTitle']}</h3><p>{t['bookOneBody']}</p>{buy_tapo(l,t,editions)}<a class="textlink" href="{route(l,True)}#sample">{t['sample']}</a></div></article>
-<article class="card book-card"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="" loading="lazy" decoding="async"><div><h3>{t['bookTwo']}</h3><p>{t['nextBody']}</p></div></article></div></section>
-<section class="band" id="club"><div class="wrap block">{club(l,t)}<article class="card follow-card"><div><h3>Tapo Instagram</h3><p>{t['tapoInstagramBody']}</p></div>{instagram_link('tapodetective', t['tapoInstagram'])}</article><p class="author">{t['by']} <a href="{route(l,"authors")}"><strong>Linette Florin</strong></a></p></div></section>'''
+<article class="card book-card"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="" loading="lazy" decoding="async"><div><h3>{t['bookTwo']}</h3><p>{t['nextBody']}</p></div></article></div>{to_club}</section>
+<section class="band" id="club"><div class="wrap block">{club(l,t)}<article class="card follow-card"><div><h3>Tapo Instagram</h3><p>{t['tapoInstagramBody']}</p></div>{instagram_link('tapodetective', t['tapoInstagram'])}</article><p class="author">{t['by']} <a href="{route(l,"authors")}"><strong>Linette Florin</strong></a></p>{to_books}</div></section>'''
 
 def book_video(t):
     return f'''<section id="trailers" class="wrap story-video" aria-labelledby="story-video-title">
@@ -177,7 +184,7 @@ def edition_cards(l,t,editions, *, book_name="Tapo", shared_language=None):
     return '<div class="edition-languages">' + "".join(groups) + '</div>' if group_by_language else "".join(groups)
 
 def activities_section(l,t):
-    return f'''<section id="activities" class="wrap block" aria-labelledby="activities-title"><h2 id="activities-title">{t['clubTitle']}</h2>{sheets_card(t)}</section>'''
+    return f'''<section id="activities" class="wrap block" aria-labelledby="activities-title"><h2 id="activities-title">{t['clubTitle']}</h2>{sheets_card(t)}{onward(t, ("#author",t['authorTitle'],"↓"), ("#editions",t['purchase'],"↓"))}</section>'''
 
 def buy_links(t, editions, context=""):
     # Compact language rows show just "Kindle"; the full name stays in the label.
@@ -207,20 +214,22 @@ def bookpage(l,t,editions):
         cards.append(f'''<article class="sample-page"><a class="page-image" href="{img}" data-preview="{n}" aria-label="{ENLARGE[l]} {n}"><img width="920" height="1150" src="{img}" loading="lazy" alt="{t[key]}"><span aria-hidden="true">⤢</span></a>
 <div class="page-label">{t['page']} {n}</div><details class="transcript"><summary>{READ_TEXT[l]}</summary><p>{escape(EXCERPTS[l][n-2])}</p></details></article>''')
     sales=edition_cards(l,t,editions)
+    buy=("#editions",t['purchase'],"↓")
     return f'''<section class="bookhero"><div class="wrap bookgrid">
 <div class="jacket"><img src="/art/cover-{l}.webp" width="660" height="825" alt="{t['coverAlt']} «{t['bookTitle']}»" fetchpriority="high"></div>
 <div class="bookintro"><p class="eyebrow"><span class="rule"></span><a class="quiet" href="{route(l,"children")}">{t['series']}</a></p><p class="booknumber">{t['bookOne']} <span>·</span> {t['age']}</p><h1>{t['bookTitle']}</h1>
 <p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="lead">{t['heroLine']}</p>{buy_tapo(l,t,editions)}<div class="actions"><a class="textlink" href="#sample">{t['sample']}</a><a class="textlink" href="#trailers">{t['videoLink']}</a><a class="textlink" href="#activities">{t['pinterestQuick']}</a></div><div class="tapo-game-link">{game_link(l)}</div></div></div>
 {book_video(t)}
+<div class="wrap">{onward(t, ("#sample",t['look'],"↓"), buy)}</div>
 </section>
-<section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div></section>
+<section id="sample" class="wrap preview"><div class="section-title"><h2>{t['look']}</h2><p>{LANGS[l]} <span>·</span> {t['page']} 2–3</p></div><div class="pages">{''.join(cards)}</div>{onward(t, ("#activities",t['clubTitle'],"↓"), buy)}</section>
 {activities_section(l,t)}
 <section class="wrap infogrid book-information">
 <article><h2>{t['audienceTitle']}</h2><p>{t['audienceBody']}</p></article>
 <article id="author"><h2>{t['authorTitle']}</h2>{author_profile(t, 'authorBioMedium')}{instagram_link('tapodetective', t['tapoInstagram'])}</article>
-</section>
-<section class="info editions-section" id="editions" aria-labelledby="editions-title"><div class="wrap"><h2 id="editions-title">{t['buyTitle']}</h2>{sales}</div></section>
-<section class="wrap next-book-section" id="next-book" aria-labelledby="next-book-title"><h2 id="next-book-title">{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"></figure><p>{t['nextBody']}</p></div></section>
+{onward(t, buy)}</section>
+<section class="info editions-section" id="editions" aria-labelledby="editions-title"><div class="wrap"><h2 id="editions-title">{t['buyTitle']}</h2>{sales}{onward(t, ("#next-book",t['bookTwo'],"↓"))}</div></section>
+<section class="wrap next-book-section" id="next-book" aria-labelledby="next-book-title"><h2 id="next-book-title">{t['bookTwo']}</h2><div class="next-book-content"><figure class="next-cover"><img src="/art/cover-tapo2-{cover_language}.webp" width="560" height="700" alt="{t['coverAlt']} «{t['bookTwo']}»" loading="lazy" decoding="async"></figure><p>{t['nextBody']}</p></div>{onward(t)}</section>
 <dialog id="reader" aria-label="{t['sample']}"><div class="reader-tools"><button type="button" data-prev aria-label="{t['previous']}">←</button><span data-reader-page aria-live="polite"></span><button type="button" data-next aria-label="{t['next']}">→</button><button type="button" data-close>{t['close']} ×</button></div><div class="reader-scroll"><img alt="" data-reader-image></div></dialog>'''
 
 def inside(t, keys):

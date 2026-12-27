@@ -315,3 +315,10 @@ footer .footer-columns { display:grid; padding-block:clamp(28px,4vw,48px) 26px; 
 }
 @media (max-width:360px) { footer .footer-columns { grid-template-columns:1fr; } }
 @media (prefers-reduced-motion:reduce) { .door,.sheets a { transition:none; } }
+
+/* Section-end links on the long children's pages */
+.onward { display:flex; flex-wrap:wrap; gap:.2rem 2.2rem; max-width:none; margin:2.2rem 0 0; font-size:1rem; }
+.onward a { padding-block:.6rem; color:var(--ink,inherit); font-weight:700; text-decoration-thickness:1px; text-underline-offset:5px; }
+.onward a:last-child { font-weight:500; }
+.infogrid .onward { grid-column:1/-1; margin-top:0; }
+.bookhero .onward { margin-top:0; padding-bottom:2rem; }
