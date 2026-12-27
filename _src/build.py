@@ -245,7 +245,7 @@ def parentspage(l,t,editions):
 <p class="author">{t['by']} <a href="#author"><strong>Linette Florin</strong></a></p><p class="tag">{t['parentsTag']}</p><p class="lead">{t['parentsDesc']}</p>{book_language(t)}{buy_buttons(t,editions)}</div>
 <img class="book-cover" src="/art/unspinning-parenthood-cover.webp" width="760" height="1150" fetchpriority="high" alt="{t['coverAlt']} «Unspinning Parenthood»"></div></section>
 {inside(t,("parentsMethod","parentsMissions","parentsExperiment"))}
-{editions_section(t,sales)}
+{editions_section(t,sales,"three-formats")}
 <section class="wrap block" id="author" aria-labelledby="author-title"><h2 id="author-title">{t['authorTitle']}</h2>{author_profile(t, 'authorBioMedium')}</section>
 <section class="band"><div class="wrap block"><h2>{t['followLinette']}</h2><p class="lead">{t['followLinetteBody']}</p><div class="buttons"><a class="button" href="https://www.instagram.com/linetteflorin/">Instagram @linetteflorin</a><a class="button ghost" href="{route(l,"children")}">{t['booksTitle']}</a></div></div></section>'''
 
@@ -258,7 +258,7 @@ def brunopage(l,t,editions):
 <p class="lead">{t['brunoDesc']}</p>{book_language(t)}{buy_buttons(t,editions)}</div>
 <img class="book-cover" src="/art/close-at-any-distance-cover.webp" width="760" height="1216" fetchpriority="high" alt="{t['coverAlt']} «Close at Any Distance»"></div></section>
 {inside(t,("brunoRhythm","brunoScripts","brunoAges","brunoTech","brunoParcels","brunoPlan"))}
-{editions_section(t,sales,"bruno-editions")}
+{editions_section(t,sales,"three-formats")}
 <section class="wrap block" id="author" aria-labelledby="author-title"><h2 id="author-title">{t['brunoAuthorTitle']}</h2>{author_profile(t, 'brunoBio', 'bruno-doran-portrait', 'brunoPortraitAlt')}</section>
 <section class="band"><div class="wrap block"><h2>{t['followBruno']}</h2><p class="lead">{t['followBrunoBody']}</p><div class="buttons"><a class="button" href="{BRUNO_SITE}">brunodoran.com</a>{accounts}</div><p class="more-soon">{t['moreSoon']}</p></div></section></div>'''
 
@@ -314,7 +314,7 @@ def html(l,book,editions,parents_editions,bruno_editions):
 <meta property="og:type" content="website"><meta property="og:site_name" content="UFlow Skills"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{href}"><meta property="og:image" content="{ORIGIN}{image}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{structured}</script>
-<link rel="stylesheet" href="/assets/site.css?v=2"><script defer src="/assets/site.js?v=2"></script>
+<link rel="stylesheet" href="/assets/site.css?v=3"><script defer src="/assets/site.js?v=2"></script>
 </head><body>{header(l,t,book)}<main id="main">{content}</main>
 {footer(l,t,book)}</body></html>'''
 
